@@ -38,18 +38,6 @@ export const authService = {
       return demoUser;
     }
 
-    if (credentials.email === 'klijent@gmail.com' && credentials.password === 'klijent123') {
-      const demoUser: User = {
-        id: 'demo-client-id',
-        email: 'klijent@gmail.com',
-        name: 'Demo Klijent',
-        role: 'client',
-        createdAt: new Date().toISOString(),
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(demoUser));
-      return demoUser;
-    }
-
     // Check if it's a demo employee created locally
     let savedEmployees = [];
     try {
