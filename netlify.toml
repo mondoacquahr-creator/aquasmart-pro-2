@@ -460,6 +460,27 @@
   to = "/"
   status = 301
   force = true
+# Stari korisnički račun starog webshopa (Google ih još drži u indeksu): narudžbe i profil su sada u Pool Care
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/moje-narudzbe"
+  to = "https://poolcare.mondo-acqua.hr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/moje-narudzbe/*"
+  to = "https://poolcare.mondo-acqua.hr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/my-profile"
+  to = "https://poolcare.mondo-acqua.hr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/my-profile/*"
+  to = "https://poolcare.mondo-acqua.hr/"
+  status = 301
+  force = true
 # Stare datoteke (slike, PDF) više ne postoje: prava 404 umjesto naslovnice
 [[redirects]]
   from = "https://www.mondo-acqua.hr/sites/*"
