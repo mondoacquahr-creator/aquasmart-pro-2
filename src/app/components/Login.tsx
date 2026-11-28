@@ -226,21 +226,6 @@ export function Login() {
                   </div>
                   <div className="text-[11px] font-bold text-gray-200">profesionalac@aquasmart.hr / pro123</div>
                 </button>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    setEmail('klijent@gmail.com');
-                    setPassword('klijent123');
-                    setTimeout(() => document.querySelector('form')?.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })), 100);
-                  }}
-                  className="w-full text-left px-4 py-3 bg-white/5 rounded-xl border border-white/5 hover:border-blue-500/30 transition-all group/demo"
-                >
-                  <div className="flex justify-between items-center text-[10px] text-gray-400 mb-1">
-                    <span>{t('auth.client')}:</span>
-                    <span className="text-blue-400 group-hover/demo:underline italic">One-click Owner</span>
-                  </div>
-                  <div className="text-[11px] font-bold text-gray-200">klijent@gmail.com / klijent123</div>
-                </button>
               </div>
             </div>
 
