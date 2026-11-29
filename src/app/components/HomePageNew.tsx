@@ -708,7 +708,7 @@ export function HomePageNew({ onNavigate }: HomePageNewProps) {
 
               {/* Register pill */}
               <button
-                onClick={() => onNavigate('register')}
+                onClick={() => onNavigate('member-register')}
                 className="px-4 py-2 text-sm font-semibold rounded-full transition-all hover:opacity-90"
                 style={{ background: '#fff', color: '#020D12' }}
               >
@@ -821,7 +821,7 @@ export function HomePageNew({ onNavigate }: HomePageNewProps) {
                       {t.nav.login}
                     </button>
                     <button
-                      onClick={() => { onNavigate('register'); setShowMenu(false); }}
+                      onClick={() => { onNavigate('member-register'); setShowMenu(false); }}
                       className="flex-1 py-2.5 text-sm font-semibold rounded-full"
                       style={{ background: '#fff', color: '#020D12' }}
                     >

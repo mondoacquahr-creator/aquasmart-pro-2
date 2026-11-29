@@ -78,9 +78,6 @@ export function RegisterPage({ onBack, onRegisterSuccess, onGoToLogin, initialTy
     if (!memberData.name.trim()) { setError('Upišite ime i prezime.'); return; }
     if (!memberData.email.trim()) { setError('Upišite e-mail adresu.'); return; }
     if (memberData.password.length < 8) { setError('Lozinka mora imati najmanje 8 znakova.'); return; }
-    if (memberData.password !== memberData.confirmPassword) { setError('Lozinke se ne podudaraju.'); return; }
-    if (!memberData.phone.trim()) { setError('Upišite telefon (za dostavu i dogovor termina).'); return; }
-    if (!memberData.address.trim() || !memberData.city.trim()) { setError('Upišite adresu i mjesto za dostavu.'); return; }
     if (!consent) { setError('Za registraciju je potrebna privola.'); return; }
     setIsLoading(true);
     try {
@@ -205,40 +202,9 @@ export function RegisterPage({ onBack, onRegisterSuccess, onGoToLogin, initialTy
                     style={inputStyle} />
                 </div>
               </div>
-              {/* Phone */}
-              <div>
-                <label className="text-xs font-semibold uppercase tracking-wider mb-2 block" style={{ color: 'rgba(255,255,255,0.5)' }}>TELEFON *</label>
-                <div className="relative">
-                  <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'rgba(255,255,255,0.3)' }} />
-                  <input type="tel" value={memberData.phone} onChange={e => setMemberData({ ...memberData, phone: e.target.value })}
-                    className="w-full pl-12 pr-4 py-4 rounded-2xl text-white transition-all" placeholder="+385 91 234 5678"
-                    style={inputStyle} />
-                </div>
-              </div>
-              <p className="text-xs pt-1" style={{ color: 'rgba(255,255,255,0.5)' }}>Podaci za dostavu – upisuju se jednom i sami se popunjavaju kod narudžbe.</p>
-              {/* Address */}
-              <div>
-                <label className="text-xs font-semibold uppercase tracking-wider mb-2 block" style={{ color: 'rgba(255,255,255,0.5)' }}>ADRESA (ULICA I BROJ) *</label>
-                <div className="relative">
-                  <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'rgba(255,255,255,0.3)' }} />
-                  <input type="text" autoComplete="street-address" value={memberData.address} onChange={e => setMemberData({ ...memberData, address: e.target.value })}
-                    className="w-full pl-12 pr-4 py-4 rounded-2xl text-white transition-all" placeholder="Ilica 1"
-                    style={inputStyle} />
-                </div>
-              </div>
-              {/* City */}
-              <div>
-                <label className="text-xs font-semibold uppercase tracking-wider mb-2 block" style={{ color: 'rgba(255,255,255,0.5)' }}>POŠTANSKI BROJ I MJESTO *</label>
-                <div className="relative">
-                  <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'rgba(255,255,255,0.3)' }} />
-                  <input type="text" value={memberData.city} onChange={e => setMemberData({ ...memberData, city: e.target.value })}
-                    className="w-full pl-12 pr-4 py-4 rounded-2xl text-white transition-all" placeholder="10000 Zagreb"
-                    style={inputStyle} />
-                </div>
-              </div>
               {/* Password */}
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider mb-2 block" style={{ color: 'rgba(255,255,255,0.5)' }}>LOZINKA *</label>
+                <label className="text-xs font-semibold uppercase tracking-wider mb-2 block" style={{ color: 'rgba(255,255,255,0.5)' }}>LOZINKA * <span style={{ textTransform: 'none', letterSpacing: 0 }}>(najmanje 8 znakova)</span></label>
                 <div className="relative">
                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: T.cyan }} />
                   <input type={showMemberPassword ? 'text' : 'password'} value={memberData.password} onChange={e => setMemberData({ ...memberData, password: e.target.value })}
@@ -247,20 +213,6 @@ export function RegisterPage({ onBack, onRegisterSuccess, onGoToLogin, initialTy
                   <button type="button" onClick={() => setShowMemberPassword(!showMemberPassword)}
                     className="absolute right-4 top-1/2 -translate-y-1/2" style={{ color: 'rgba(255,255,255,0.3)' }}>
                     {showMemberPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-              {/* Confirm Password */}
-              <div>
-                <label className="text-xs font-semibold uppercase tracking-wider mb-2 block" style={{ color: 'rgba(255,255,255,0.5)' }}>POTVRDITE LOZINKU *</label>
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: T.cyan }} />
-                  <input type={showMemberConfirm ? 'text' : 'password'} value={memberData.confirmPassword} onChange={e => setMemberData({ ...memberData, confirmPassword: e.target.value })}
-                    className="w-full pl-12 pr-12 py-4 rounded-2xl text-white transition-all" placeholder="••••••••"
-                    style={inputStyle} />
-                  <button type="button" onClick={() => setShowMemberConfirm(!showMemberConfirm)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2" style={{ color: 'rgba(255,255,255,0.3)' }}>
-                    {showMemberConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>

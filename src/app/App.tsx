@@ -258,7 +258,7 @@ export default function App() {
         <AuthProvider>
           {['home','login','register','member-register','free-portal','guest-analysis','visualizer','analysis','water-analysis','products','shop','stores','terms','returns','withdrawal'].includes(currentPage) && <SiteHeader app={isStandalone()} onNavigate={(p) => handleNavigate(p)} />}
           {currentPage === 'home' && (isStandalone() ? <AppHome onNavigate={(page) => handleNavigate(page)} /> : <HomePageNew onNavigate={(page) => handleNavigate(page)} />)}
-          {currentPage === 'login' && <LoginPage onBack={() => setCurrentPage('home')} onLoginSuccess={handleLoginSuccess} onGoToRegister={() => setCurrentPage('register')} />}
+          {currentPage === 'login' && <LoginPage onBack={() => setCurrentPage('home')} onLoginSuccess={handleLoginSuccess} onGoToRegister={() => setCurrentPage('member-register')} />}
           {currentPage === 'register' && <RegisterPage onBack={() => setCurrentPage('home')} onRegisterSuccess={handleRegisterSuccess} onGoToLogin={() => setCurrentPage('login')} />}
           {currentPage === 'member-register' && <RegisterPage initialType="member" onBack={() => setCurrentPage('home')} onRegisterSuccess={handleRegisterSuccess} onGoToLogin={() => setCurrentPage('login')} />}
           {currentPage === 'free-portal' && <FreePortal onBack={() => setCurrentPage('home')} onGuestAnalysis={() => setCurrentPage('guest-analysis')} onOpenShop={openShop} onMemberArea={() => setCurrentPage(localStorage.getItem('userRole') === 'member' ? 'member-portal' : 'member-register')} />}
