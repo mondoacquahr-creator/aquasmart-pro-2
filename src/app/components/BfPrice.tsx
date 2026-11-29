@@ -1,8 +1,8 @@
 import React from 'react';
 import { T } from '../lib/theme';
-import { bfPrice, bfSlotsLeft, BF_SLOTS_TOTAL, memberPrice } from '../lib/mondoShop';
+import { bfPrice, memberPrice } from '../lib/mondoShop';
 
-// Black Friday prikaz cijene: redovna – članska – Black Friday za prvih 20 novih članova.
+// Black Friday prikaz cijene: redovna – članska – Black Friday za sve članove (produženo do 7. 12. 2026.).
 const fmt = (v: number) => v.toFixed(2).replace('.', ',') + ' €';
 
 export function BfPrice({ product, care = false, size = 22, align = 'right' }: {
@@ -25,10 +25,10 @@ export function BfPrice({ product, care = false, size = 22, align = 'right' }: {
         <span className="text-[15px] font-semibold text-white">{fmt(memberPrice(product.priceEUR, care, product.id))}</span>
       </div>
       <div className="mt-1.5 rounded-xl px-3 py-1.5 inline-block" style={{ background: '#00BEFF' }}>
-        <p className="text-[10px] font-black tracking-wide leading-none" style={{ color: '#08101A' }}>BLACK FRIDAY · PRVIH {BF_SLOTS_TOTAL}</p>
+        <p className="text-[10px] font-black tracking-wide leading-none" style={{ color: '#08101A' }}>BLACK FRIDAY · ČLANOVI</p>
         <p className="font-black leading-tight" style={{ color: '#08101A', fontSize: size }}>{fmt(bf)}</p>
       </div>
-      <p className="text-[10px] mt-1" style={{ color: T.faint }}>još {bfSlotsLeft} mjesta · uplata na račun</p>
+      <p className="text-[10px] mt-1" style={{ color: T.faint }}>produženo do 7. 12. · uplata na račun</p>
     </div>
   );
 }
