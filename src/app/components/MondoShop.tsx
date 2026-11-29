@@ -780,12 +780,12 @@ export function MondoShop({ onBack, onRegisterMember, onFinished }: MondoShopPro
             <div className="px-5 py-5 sm:px-7 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <p className="font-black tracking-tight leading-none" style={{ color: '#08101A', fontSize: 34 }}>BLACK FRIDAY</p>
+                <p className="mt-1 font-black" style={{ color: '#08101A', fontSize: 15 }}>PRODUŽENO DO 7. 12.</p>
                 <p className="mt-2 font-semibold" style={{ color: '#002750', fontSize: 17 }}>
                   −25 % na dozirne sustave i EasySalt elektrolizu · −15 % na robote WYBOT, iGarden, BWT i Fairland Inverbot
                 </p>
                 <p className="mt-1 text-sm" style={{ color: '#002750' }}>
-                  {bfMembersOpen() ? <>Za prvih {BF_SLOTS_TOTAL} novih članova – <b>još {bfSlotsLeft} mjesta</b>. </> : null}
-                  Za sve ostale −10 % i −5 %. Uz uplatu na račun, do isteka zaliha.
+                  Za sve registrirane korisnike, nove i postojeće. Bez registracije −10 % i −5 %. Uz uplatu na račun, do isteka zaliha.
                 </p>
               </div>
               <div className="flex gap-2 flex-shrink-0">
@@ -1050,7 +1050,7 @@ export function MondoShop({ onBack, onRegisterMember, onFinished }: MondoShopPro
                       <>
                         <p className="text-xs line-through" style={{ color: T.faint }}>{fmtEUR(product.priceEUR)}</p>
                         <p className="font-bold text-white text-[20px] leading-tight">{fmtEUR(bfPrice(product, true) ?? memberPrice(product.priceEUR, care, product.id))}</p>
-                        <p className="text-[11px] font-semibold" style={{ color: '#2EFF88' }}>{bfPrice(product, true) ? `Prvih ${BF_SLOTS_TOTAL} novih članova · još ${bfSlotsLeft} mjesta` : <>{care ? 'Mondo Care cijena' : 'Cijena za članove'}</>}</p>
+                        <p className="text-[11px] font-semibold" style={{ color: '#2EFF88' }}>{bfPrice(product, true) ? 'Za sve članove · produženo do 7. 12.' : <>{care ? 'Mondo Care cijena' : 'Cijena za članove'}</>}</p>
                       </>
                     ) : (
                       <>
@@ -1132,7 +1132,7 @@ export function MondoShop({ onBack, onRegisterMember, onFinished }: MondoShopPro
                         <>
                           <p className="text-[11px] line-through" style={{ color: T.faint }}>{fmtEUR(product.priceEUR)}</p>
                           <p className="font-bold text-white text-lg leading-tight">{fmtEUR(bfPrice(product, true) ?? memberPrice(product.priceEUR, care, product.id))}</p>
-                          <p className="text-[10px] font-semibold" style={{ color: '#2EFF88' }}>{bfPrice(product, true) ? `Prvih ${BF_SLOTS_TOTAL} novih članova · još ${bfSlotsLeft} mjesta` : <>{care ? 'Mondo Care cijena' : 'Cijena za članove'}</>}</p>
+                          <p className="text-[10px] font-semibold" style={{ color: '#2EFF88' }}>{bfPrice(product, true) ? 'Za sve članove · produženo do 7. 12.' : <>{care ? 'Mondo Care cijena' : 'Cijena za članove'}</>}</p>
                         </>
                       ) : (
                         <>
