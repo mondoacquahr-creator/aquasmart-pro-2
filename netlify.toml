@@ -90,13 +90,13 @@
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/pools-and-spa/*"
-  to = "/"
-  status = 301
+  to = "/mondo-web/404.html"
+  status = 404
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/piscine-e-spa/*"
-  to = "/"
-  status = 301
+  to = "/mondo-web/404.html"
+  status = 404
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/gemini"
@@ -211,13 +211,13 @@
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/pages"
-  to = "/"
-  status = 301
+  to = "/mondo-web/404.html"
+  status = 404
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/pages/*"
-  to = "/"
-  status = 301
+  to = "/mondo-web/404.html"
+  status = 404
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/phoenix1"
@@ -452,13 +452,13 @@
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/preuzmite"
-  to = "/"
-  status = 301
+  to = "/mondo-web/404.html"
+  status = 404
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/preuzmite/*"
-  to = "/"
-  status = 301
+  to = "/mondo-web/404.html"
+  status = 404
   force = true
 # Stari korisnički račun starog webshopa (Google ih još drži u indeksu): narudžbe i profil su sada u Pool Care
 [[redirects]]
