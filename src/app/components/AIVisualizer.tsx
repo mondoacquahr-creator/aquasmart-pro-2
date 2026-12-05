@@ -5,6 +5,9 @@ import type { Pool } from '../lib/vizApi';
 import { EquipmentSuggestionCard } from './EquipmentSuggestionCard';
 import { priceFor, fmtPrice } from '../lib/poolPrices';
 import { T } from '../lib/theme';
+import { CustomPoolForm } from './CustomPoolForm';
+import { DEFAULT_SPEC, specSummary, swatchUrl, findLiner } from '../lib/elbeLiners';
+import type { CustomSpec } from '../lib/elbeLiners';
 
 interface Rect {
   x: number;
@@ -44,6 +47,9 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
   const [pools, setPools] = useState<Pool[]>([]);
   const [catalogLoading, setCatalogLoading] = useState(false);
   const [selectedPool, setSelectedPool] = useState<Pool | null>(null);
+  // Betonski bazen po mjeri (umjesto modela iz kataloga)
+  const [custom, setCustom] = useState(false);
+  const [spec, setSpec] = useState<CustomSpec>(DEFAULT_SPEC);
   const [rect, setRect] = useState<Rect | null>(null);
   const [surround, setSurround] = useState('keep');
   const [variants, setVariants] = useState(2);
@@ -162,7 +168,7 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
   };
 
   const handleGenerate = async () => {
-    if (!photoUrl || !selectedPool || !rect) return;
+    if (!photoUrl || (!selectedPool && !custom) || !rect) return;
     setGenError('');
     setGenerating(true);
     try {
@@ -187,7 +193,16 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
       ctx.strokeRect(rect.x * scaleX, rect.y * scaleY, rect.w * scaleX, rect.h * scaleY);
 
       const markedImage = canvas.toDataURL('image/jpeg', 0.9);
-      const res = await visualize({ markedImage, poolId: selectedPool.id, surround, variants });
+      let res;
+      if (custom) {
+        const linerSwatch = await fetch(swatchUrl(spec.linerId))
+          .then(r => (r.ok ? r.blob() : null))
+          .then(b => b && new Promise<string>(ok => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.readAsDataURL(b); }))
+          .catch(() => null);
+        res = await visualize({ markedImage, custom: spec, linerSwatch, surround, variants });
+      } else {
+        res = await visualize({ markedImage, poolId: selectedPool!.id, surround, variants });
+      }
       setResult(res);
       setSelectedImage(res.images?.[0] ?? '');
       setStep(4);
@@ -233,7 +248,8 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
         email: inquiryForm.email,
         location: inquiryForm.location,
         note: inquiryForm.note,
-        poolId: selectedPool?.id,
+        poolId: custom ? undefined : selectedPool?.id,
+        spec: custom ? specSummary(spec) : undefined,
         image: selectedImage,
       });
       setInquirySuccess(true);
@@ -249,6 +265,8 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
     setPhotoUrl(null);
     setPhotoAspect(4 / 3);
     setSelectedPool(null);
+    setCustom(false);
+    setSpec(DEFAULT_SPEC);
     setRect(null);
     setResult(null);
     setSurround('keep');
@@ -330,11 +348,30 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
         {step === 2 && (
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <button onClick={() => setStep(1)} className="p-2 rounded-xl hover:bg-white/5 transition-colors">
+              <button onClick={() => (custom ? setCustom(false) : setStep(1))} className="p-2 rounded-xl hover:bg-white/5 transition-colors">
                 <ChevronLeft className="w-5 h-5" style={{ color: T.cyan }} />
               </button>
-              <h2 className="text-2xl font-bold">Odabir modela bazena</h2>
+              <h2 className="text-2xl font-bold">{custom ? 'Betonski bazen po mjeri' : 'Odabir modela bazena'}</h2>
             </div>
+            {custom ? (
+              <CustomPoolForm spec={spec} onChange={setSpec} onNext={() => { setSelectedPool(null); setStep(3); }} />
+            ) : (<>
+            <button
+              onClick={() => { setSelectedPool(null); setCustom(true); }}
+              className="w-full rounded-2xl p-5 text-left flex items-center gap-4 transition-all hover:scale-[1.01]"
+              style={{ background: `${T.cyan}0F`, border: `1px solid ${T.cyan}4D` }}
+            >
+              <div className="grid grid-cols-2 gap-1 flex-shrink-0" style={{ width: 64 }}>
+                {['solid-moon', 'unique-tuscany-sand', 'motion-blue-sky', 'infinite-ocean-blue'].map(id => (
+                  <img key={id} src={swatchUrl(id)} alt="" className="w-full rounded" style={{ aspectRatio: '1', objectFit: 'cover' }} />
+                ))}
+              </div>
+              <div>
+                <p className="font-bold">Betonski bazen po mjeri</p>
+                <p className="text-sm" style={{ color: T.muted }}>Vi zadajete dimenzije, skimmere ili preljev, mlaznice, rasvjetu, stepenice i ELBE foliju.</p>
+              </div>
+            </button>
+            <p className="text-xs font-semibold tracking-widest" style={{ color: T.faint }}>ILI GOTOVI MODEL IZ KATALOGA</p>
             {catalogLoading ? (
               <div className="flex justify-center py-16">
                 <Loader2 className="w-8 h-8 animate-spin" style={{ color: T.cyan }} />
@@ -357,7 +394,7 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
                 {pools.map(pool => (
                   <button
                     key={pool.id}
-                    onClick={() => { setSelectedPool(pool); setStep(3); }}
+                    onClick={() => { setCustom(false); setSelectedPool(pool); setStep(3); }}
                     className="rounded-2xl overflow-hidden text-left transition-all hover:scale-[1.02]"
                     style={{
                       background: T.cardBg,
@@ -383,6 +420,7 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
                 ))}
               </div>
             )}
+            </>)}
           </div>
         )}
 
@@ -602,7 +640,20 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
               </div>
             ); })()}
 
-            {selectedPool?.dimensions && (
+            {custom && (() => { const f = findLiner(spec.linerId); return (
+              <div className="rounded-2xl p-4 flex gap-4 items-start" style={{ background: T.cardBg, border: T.cardBorder }}>
+                {f && <img src={swatchUrl(spec.linerId)} alt={`ELBE ${f.line.name} ${f.liner.name}`} className="w-16 h-16 rounded-xl object-cover flex-shrink-0" />}
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: T.cyan }}>Vaša specifikacija</p>
+                  <p className="text-sm whitespace-pre-line" style={{ color: T.muted }}>{specSummary(spec)}</p>
+                  <p className="text-xs mt-2" style={{ color: T.faint }}>Cijenu betonskog bazena dobivate ponudom.</p>
+                </div>
+              </div>
+            ); })()}
+
+            {custom ? (
+              <EquipmentSuggestionCard dimensions={`${spec.length} x ${spec.width} x ${spec.depth}`} shape={spec.shape === 'oval' ? 'Ovalni' : ''} onOpenShop={onOpenShop} />
+            ) : selectedPool?.dimensions && (
               <EquipmentSuggestionCard dimensions={selectedPool.dimensions} shape={selectedPool.shape} onOpenShop={onOpenShop} />
             )}
 

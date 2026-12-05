@@ -1,16 +1,16 @@
 import { Hono } from "npm:hono";
 import { cors } from "npm:hono/cors";
 import { createClient } from "jsr:@supabase/supabase-js@2.49.8";
-import { Resend } from "npm:resend";
+import { createMailer, usingSmtp } from "./mailer.ts";
 import * as kv from "./kv_store.tsx";
 
 // AquaSmart Pro – katalog bazena i AI vizualizator (zasebna funkcija).
 
 const app = new Hono();
-const resend = new Resend(Deno.env.get('resend'));
+const resend = createMailer();
 const MONDO_ACQUA_EMAIL = "info@mondo-acqua.hr";
 // Dok domena mondo-acqua.hr nije potvrđena u Resendu, Resend dostavlja samo na e-mail vlasnika računa.
-const INQUIRY_EMAIL = Deno.env.get('INQUIRY_EMAIL') || "mondo.acquahr@gmail.com";
+const INQUIRY_EMAIL = Deno.env.get('INQUIRY_EMAIL') || (usingSmtp ? "info@mondo-acqua.hr" : "mondo.acquahr@gmail.com");
 
 app.use("/*", cors({
   origin: "*",
@@ -197,6 +197,125 @@ const SURROUNDS: Record<string, string> = {
   keep: 'the existing ground around the pool, unchanged',
 };
 
+// Jedan poziv modelu; vraća data URL slike ili null.
+const geminiImage = async (apiKey: string, parts: any[]): Promise<string | null> => {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }),
+  });
+  if (!r.ok) { console.error('Gemini error', r.status, await r.text().catch(() => '')); return null; }
+  const j = await r.json();
+  const cand = j?.candidates?.[0];
+  const out = cand?.content?.parts || [];
+  const img = out.find((p: any) => p.inlineData?.data || p.inline_data?.data);
+  const d = img?.inlineData || img?.inline_data;
+  if (!d) {
+    console.error('Gemini no image', JSON.stringify({ finishReason: cand?.finishReason, blockReason: j?.promptFeedback?.blockReason }));
+    return null;
+  }
+  return `data:${d.mimeType || d.mime_type || 'image/png'};base64,${d.data}`;
+};
+
+// ---------- Betonski bazen po mjeri (specifikacija + ELBE folija) ----------
+const ELBE_LINER_EN: Record<string, string> = {
+  'solid-smaragd': 'SOLID Smaragd: green-grey natural stone with 3D texture',
+  'solid-moon': 'SOLID Moon: light grey natural stone with 3D texture',
+  'solid-graphite': 'SOLID Graphite: blue-grey natural stone with 3D texture',
+  'solid-lava': 'SOLID Lava: dark grey natural stone with 3D texture',
+  'solid-amber': 'SOLID Amber: warm sand-coloured natural stone with 3D texture',
+  'infinite-canyon-sand': 'INFINITE Canyon Sand: large-format sand-beige stone tiles',
+  'infinite-ocean-blue': 'INFINITE Ocean Blue: large-format blue-grey stone tiles',
+  'infinite-summit-grey': 'INFINITE Summit Grey: large-format grey stone tiles',
+  'unique-dolomite-grey': 'UNIQUE Dolomite Grey: irregular grey stone tiles',
+  'unique-tuscany-sand': 'UNIQUE Tuscany Sand: irregular warm brown-beige stone tiles',
+  'unique-cyprus-green': 'UNIQUE Cyprus Green: irregular green-grey stone tiles',
+  'motion-blue-sky': 'MOTION Blue Sky: plain light blue with fine texture',
+  'motion-deep-sea': 'MOTION Deep Sea: plain deep blue with fine texture',
+  'motion-arctic-white': 'MOTION Arctic White: plain white with fine texture',
+  'motion-sand-beach': 'MOTION Sand Beach: plain light sand with fine texture',
+  'motion-grey-rock': 'MOTION Grey Rock: plain grey with fine texture',
+  'motion-black-stone': 'MOTION Black Stone: plain anthracite black with fine texture',
+  'pearl-silver-lagoon': 'PEARL Silver Lagoon: teal mosaic look with silver shimmer',
+  'pearl-silver-black': 'PEARL Silver Black: dark mosaic look with silver shimmer',
+  'pearl-blue': 'PEARL Blue: pearlescent dark blue',
+  'pearl-white': 'PEARL White: pearlescent white-silver',
+  'pearl-sand': 'PEARL Sand: pearlescent sand',
+  'pearl-black': 'PEARL Black: pearlescent black',
+  'supra-blue-mosaic': 'SUPRA PRINT Blue Mosaic: printed blue mosaic tiles',
+  'supra-azur-mosaic': 'SUPRA PRINT Azur Mosaic: printed azure mosaic tiles',
+  'supra-grey-mosaic': 'SUPRA PRINT Grey Mosaic: printed grey mosaic tiles',
+  'supra-blue-marble': 'SUPRA PRINT Blue Marble: printed blue marble',
+  'supra-light-blue': 'SUPRA Light Blue: smooth plain light blue',
+  'supra-adriatic-blue': 'SUPRA Adriatic Blue: smooth plain bright blue',
+  'supra-dove-blue': 'SUPRA Dove Blue: smooth plain grey-blue',
+  'supra-night-blue': 'SUPRA Night Blue: smooth plain dark navy',
+  'supra-white': 'SUPRA White: smooth plain white',
+  'supra-sand': 'SUPRA Sand: smooth plain pale sand',
+  'supra-light-grey': 'SUPRA Light Grey: smooth plain light grey',
+  'supra-dark-grey': 'SUPRA Dark Grey: smooth plain anthracite',
+};
+
+const pick = (v: any, allowed: string[], def: string) => (allowed.includes(String(v)) ? String(v) : def);
+const clampN = (v: any, lo: number, hi: number, def: number) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(Math.max(n, lo), hi) : def;
+};
+
+const buildCustom = (b: any) => {
+  const shape = pick(b.shape, ['rect', 'L', 'oval', 'free'], 'rect');
+  const length = clampN(b.length, 2, 30, 8);
+  const width = clampN(b.width, 1.5, 15, 4);
+  const depth = clampN(b.depth, 0.8, 3, 1.5);
+  const system = pick(b.system, ['skimmer', 'overflow', 'infinity'], 'skimmer');
+  const skimmers = Math.round(clampN(b.skimmers, 1, 4, 2));
+  const jets = Math.round(clampN(b.jets, 1, 10, 4));
+  const stairs = pick(b.stairs, ['corner', 'roman', 'full', 'ladder'], 'corner');
+  const lights = Math.round(clampN(b.lights, 0, 6, 2));
+  const lightColor = pick(b.lightColor, ['white', 'blue', 'rgb'], 'white');
+  const time = pick(b.time, ['day', 'dusk'], 'day');
+  const coping = pick(b.coping, ['light', 'dark', 'wood'], 'light');
+  const linerId = pick(b.linerId, Object.keys(ELBE_LINER_EN), 'solid-moon');
+
+  const shapeEn = { rect: 'rectangular', L: 'L-shaped', oval: 'oval', free: 'free-form (organic curved)' }[shape];
+  const systemEn = {
+    skimmer: `a skimmer pool: the water level is about 15 cm below the coping, with ${skimmers} rectangular white skimmer mouth${skimmers > 1 ? 's' : ''} visible in the wall just under the coping`,
+    overflow: 'an overflow pool: the water is level with the deck and spills into a narrow white grated overflow channel running around the whole pool perimeter; no skimmers',
+    infinity: 'an infinity-edge pool: the water is level with the coping on three sides and the far side facing the view is a vanishing edge where water spills over; no skimmers',
+  }[system];
+  const stairsEn = {
+    corner: 'built-in straight steps in one corner, lined with the same membrane',
+    roman: 'semicircular Roman steps in the middle of one short side, lined with the same membrane',
+    full: 'wide straight steps across the whole width of one short side, lined with the same membrane',
+    ladder: 'a stainless-steel ladder on one long side instead of steps',
+  }[stairs];
+  const lightEn = lights === 0 ? '' : ` ${lights} round flush underwater LED light${lights > 1 ? 's' : ''} in the walls about 60 cm below the water surface${time === 'dusk' ? `, switched on and glowing ${{ white: 'warm white', blue: 'blue', rgb: 'in soft changing colours (one shown in turquoise, one in violet)' }[lightColor]}` : ', switched off (daylight)'}.`;
+  const copingEn = { light: 'light natural stone coping', dark: 'dark grey stone coping', wood: 'wooden deck coping' }[coping];
+  const timeEn = time === 'dusk'
+    ? 'Time of day: blue hour at dusk; the garden is softly darker and the illuminated pool is the brightest element of the picture.'
+    : 'Time of day: natural daylight matching the original photo.';
+  const liner = ELBE_LINER_EN[linerId];
+  const dims = `${length} x ${width} m, ${depth} m deep`;
+
+  const prompt = (surround: string, withSwatch: boolean) => [
+    'Edit the first image (a garden photo). A red rectangle marks where a new in-ground concrete swimming pool should be built.',
+    `Build a ${shapeEn} pool of ${dims}, scaled correctly to the house and garden.`,
+    withSwatch
+      ? `The pool floor and walls are lined with an ELBE reinforced PVC pool membrane, ${liner}. The second image is a swatch of that membrane: reproduce its exact colour, pattern and texture on the whole pool interior, seen through clear water.`
+      : `The pool floor and walls are lined with an ELBE reinforced PVC pool membrane, ${liner}.`,
+    'The water colour follows naturally from the membrane colour (grey or sand stone gives a natural turquoise tint, dark membranes give deep water).',
+    `It is ${systemEn}.`,
+    `${jets} small round white return inlet jet${jets > 1 ? 's' : ''} in the walls about 30 cm below the water surface.${lightEn}`,
+    `${stairsEn[0].toUpperCase()}${stairsEn.slice(1)}. ${copingEn[0].toUpperCase()}${copingEn.slice(1)} around the edge.`,
+    `Surroundings: ${surround}.`,
+    timeEn,
+    'Keep everything outside the pool area unchanged (house, hedge, walls, sea, mountains, sky, framing) and remove the red rectangle.',
+    'Photorealistic architectural photograph, correct perspective, reflections and shadows. No text, no people.',
+  ].join(' ');
+
+  return { prompt };
+};
+
 registerRoute(app, 'post', '/visualize', async (c: any) => {
   const apiKey = Deno.env.get('GEMINI_API_KEY');
   if (!apiKey) return c.json({ error: 'AI vizualizacija još nije uključena.' }, 503);
@@ -205,8 +324,9 @@ registerRoute(app, 'post', '/visualize', async (c: any) => {
   const parcel = parseDataUrl(body.markedImage);
   if (!parcel) return c.json({ error: 'Učitajte fotografiju parcele.' }, 400);
   if (parcel.data.length > 8_000_000) return c.json({ error: 'Fotografija je prevelika.' }, 400);
-  const pool = await kv.get(`catalog:pools:${String(body.poolId || '')}`);
-  if (!pool || pool.active === false) return c.json({ error: 'Odaberite bazen iz kataloga.' }, 400);
+  const custom = body.custom && typeof body.custom === 'object' ? buildCustom(body.custom) : null;
+  const pool = custom ? null : await kv.get(`catalog:pools:${String(body.poolId || '')}`);
+  if (!custom && (!pool || pool.active === false)) return c.json({ error: 'Odaberite bazen iz kataloga.' }, 400);
   const variants = Math.min(Math.max(Number(body.variants) || 2, 1), 3);
 
   // Dnevno ograničenje: prijavljeni po računu, gosti po IP adresi.
@@ -220,10 +340,26 @@ registerRoute(app, 'post', '/visualize', async (c: any) => {
     return c.json({ error: `Dosegnuto je dnevno ograničenje (${limit} vizualizacija). Pokušajte sutra${user ? '' : ' ili se prijavite'}.` }, 429);
   }
 
+  const surround = SURROUNDS[String(body.surround)] || SURROUNDS.keep;
+  const parcelPart0 = { inline_data: { mime_type: parcel.mime, data: parcel.data } };
+
+  if (custom) {
+    const sw = parseDataUrl(body.linerSwatch);
+    const swatch = sw && sw.data.length < 2_000_000 ? sw : null;
+    const parts = swatch
+      ? [parcelPart0, { inline_data: { mime_type: swatch.mime, data: swatch.data } }, { text: custom.prompt(surround, true) }]
+      : [parcelPart0, { text: custom.prompt(surround, false) }];
+    const fallback = [parcelPart0, { text: custom.prompt(surround, false) }];
+    const one = async () => (await geminiImage(apiKey, parts)) || (swatch ? await geminiImage(apiKey, fallback) : null);
+    const results = (await Promise.all(Array.from({ length: variants }, one))).filter(Boolean);
+    if (results.length === 0) return c.json({ error: 'AI trenutno nije uspio izraditi sliku. Pokušajte ponovno ili koristite ručni način.' }, 502);
+    await kv.set(counterKey, { n: used + results.length });
+    return c.json({ success: true, images: results, remaining: Math.max(limit - used - results.length, 0) });
+  }
+
   const refs = (await Promise.all((pool.images || []).slice(0, 3).map(fetchAsBase64))).filter(Boolean) as any[];
   if (refs.length === 0) return c.json({ error: 'Za ovaj model još nema fotografija.' }, 400);
 
-  const surround = SURROUNDS[String(body.surround)] || SURROUNDS.keep;
   const SHAPE_EN: Record<string, string> = { 'Pravokutni': 'rectangular', 'Ovalni': 'oval', 'Slobodni oblik': 'free-form', 'L-oblik': 'L-shaped' };
   const shapeEn = SHAPE_EN[pool.shape] || 'rectangular';
   const nRefs = Math.min(refs.length, 2);
@@ -293,12 +429,13 @@ registerRoute(app, 'post', '/visualize/inquiry', async (c: any) => {
   const email = String(body.email || '').trim().slice(0, 120);
   const note = String(body.note || '').trim().slice(0, 1000);
   const location = String(body.location || '').trim().slice(0, 200);
+  const spec = String(body.spec || '').trim().slice(0, 1500);
   if (!name || (!phone && !isEmail(email))) return c.json({ error: 'Upišite ime i telefon ili e-mail.' }, 400);
   const pool = await kv.get(`catalog:pools:${String(body.poolId || '')}`);
   const img = parseDataUrl(body.image);
 
   const id = crypto.randomUUID();
-  const inquiry: any = { id, name, phone, email, note, location, poolId: pool?.id || null, poolName: pool?.name || '', createdAt: new Date().toISOString(), status: 'new' };
+  const inquiry: any = { id, name, phone, email, note, location, spec, poolId: pool?.id || null, poolName: pool?.name || '', createdAt: new Date().toISOString(), status: 'new' };
   await kv.set(`admin:viz-inquiries:${id}`, inquiry);
 
   let emailSent = false;
@@ -308,7 +445,7 @@ registerRoute(app, 'post', '/visualize/inquiry', async (c: any) => {
       from: 'Mondo Acqua <orders@resend.dev>',
       to: [INQUIRY_EMAIL],
       ...(isEmail(email) ? { reply_to: email } : {}),
-      subject: `UPIT ZA BAZEN: ${name}${pool?.name ? ' – ' + pool.name : ''}`,
+      subject: `UPIT ZA BAZEN: ${name}${pool?.name ? ' – ' + pool.name : spec ? ' – betonski po mjeri' : ''}`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px;">
           <h2>Novi upit za ponudu</h2>
@@ -317,6 +454,7 @@ registerRoute(app, 'post', '/visualize/inquiry', async (c: any) => {
           <p><strong>E-mail:</strong> ${escapeHtml(email)}</p>
           <p><strong>Lokacija:</strong> ${escapeHtml(location)}</p>
           ${pool?.name ? `<p><strong>Model:</strong> ${escapeHtml(pool.name)} ${escapeHtml(pool.dimensions || '')}</p>` : ''}
+          ${spec ? `<p><strong>Specifikacija:</strong><br>${escapeHtml(spec).replace(/\n/g, '<br>')}</p>` : ''}
           <p><strong>Detalji:</strong><br>${escapeHtml(note).replace(/\n/g, '<br>')}</p>
           ${img ? '<p>Vizualizacija je u privitku.</p>' : ''}
         </div>`,
