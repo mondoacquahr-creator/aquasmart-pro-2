@@ -298,7 +298,7 @@ const buildCustom = (b: any) => {
   const dims = `${length} x ${width} m, ${depth} m deep`;
 
   const prompt = (surround: string, withSwatch: boolean) => [
-    'Edit the first image (a garden photo). A red rectangle marks where a new in-ground concrete swimming pool should be built.',
+    'Edit the first image (a garden photo). A red four-sided outline marks the four corners of a new in-ground concrete swimming pool; the pool edges must follow that outline exactly, in the perspective of the photo.',
     `Build a ${shapeEn} pool of ${dims}, scaled correctly to the house and garden.`,
     withSwatch
       ? `The pool floor and walls are lined with an ELBE reinforced PVC pool membrane, ${liner}. The second image is a swatch of that membrane: reproduce its exact colour, pattern and texture on the whole pool interior, seen through clear water.`
@@ -309,7 +309,7 @@ const buildCustom = (b: any) => {
     `${stairsEn[0].toUpperCase()}${stairsEn.slice(1)}. ${copingEn[0].toUpperCase()}${copingEn.slice(1)} around the edge.`,
     `Surroundings: ${surround}.`,
     timeEn,
-    'Keep everything outside the pool area unchanged (house, hedge, walls, sea, mountains, sky, framing) and remove the red rectangle.',
+    'Keep everything outside the pool area unchanged (house, hedge, walls, sea, mountains, sky, framing) and remove the red outline.',
     'Photorealistic architectural photograph, correct perspective, reflections and shadows. No text, no people.',
   ].join(' ');
 
@@ -364,18 +364,18 @@ registerRoute(app, 'post', '/visualize', async (c: any) => {
   const shapeEn = SHAPE_EN[pool.shape] || 'rectangular';
   const nRefs = Math.min(refs.length, 2);
   const prompt = [
-    'Edit the first image (a garden photo). A red rectangle marks where a new in-ground swimming pool should be built.',
+    'Edit the first image (a garden photo). A red four-sided outline marks the four corners of a new in-ground swimming pool; the pool edges must follow that outline exactly, in the perspective of the photo.',
     `The next ${nRefs} image(s) are product photos of the pool model to use: a ${shapeEn} pool${pool.dimensions ? ` of ${pool.dimensions}` : ''}. Use only the pool itself from them (shape, lining colour, coping, steps) and ignore everything else in those photos.`,
     'Place that pool, filled with clear blue water, inside the marked area of the garden photo, with correct perspective, scale, lighting and shadows.',
     `Surroundings: ${surround}.`,
-    'Keep everything outside the pool area unchanged (house, hedge, walls, sea, mountains, sky, framing) and remove the red rectangle.',
+    'Keep everything outside the pool area unchanged (house, hedge, walls, sea, mountains, sky, framing) and remove the red outline.',
     'Photorealistic result.',
   ].join(' ');
   const poolText = `a ${shapeEn} in-ground swimming pool (${pool.dimensions || 'about 6 x 3 m'}) with light blue lining, white coping stones and built-in corner steps`;
   const simplePrompt = [
-    `Edit this garden photo: build ${poolText} inside the area marked by the red rectangle, filled with clear blue water.`,
+    `Edit this garden photo: build ${poolText} inside the red four-sided outline, with its edges on that outline, filled with clear blue water.`,
     `Surroundings: ${surround}.`,
-    'Keep the camera angle, the house, hedge, walls, sea, mountains and sky exactly as they are. Remove the red rectangle.',
+    'Keep the camera angle, the house, hedge, walls, sea, mountains and sky exactly as they are. Remove the red outline.',
     'Photorealistic, natural daylight, matching shadows and perspective.',
   ].join(' ');
   const parcelPart = { inline_data: { mime_type: parcel.mime, data: parcel.data } };
