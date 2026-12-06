@@ -5,13 +5,23 @@ import type { Pool } from '../lib/vizApi';
 import { EquipmentSuggestionCard } from './EquipmentSuggestionCard';
 import { priceFor, fmtPrice } from '../lib/poolPrices';
 import { T } from '../lib/theme';
+import { CustomPoolForm } from './CustomPoolForm';
+import { DEFAULT_SPEC, specSummary, swatchUrl, findLiner } from '../lib/elbeLiners';
+import type { CustomSpec } from '../lib/elbeLiners';
 
-interface Rect {
+// Točka označena na fotografiji, u udjelima širine i visine (0–1).
+interface Pt {
   x: number;
   y: number;
-  w: number;
-  h: number;
 }
+
+// Poreda 4 točke oko težišta, da obris nikad nije prekrižen.
+const orderQuad = (pts: Pt[]): Pt[] => {
+  if (pts.length !== 4) return pts;
+  const cx = pts.reduce((a, p) => a + p.x, 0) / 4;
+  const cy = pts.reduce((a, p) => a + p.y, 0) / 4;
+  return [...pts].sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
+};
 
 interface VisualizeResult {
   images: string[];
@@ -44,7 +54,11 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
   const [pools, setPools] = useState<Pool[]>([]);
   const [catalogLoading, setCatalogLoading] = useState(false);
   const [selectedPool, setSelectedPool] = useState<Pool | null>(null);
-  const [rect, setRect] = useState<Rect | null>(null);
+  // Betonski bazen po mjeri (umjesto modela iz kataloga)
+  const [custom, setCustom] = useState(false);
+  const [spec, setSpec] = useState<CustomSpec>(DEFAULT_SPEC);
+  const [points, setPoints] = useState<Pt[]>([]);
+  const quadReady = points.length === 4;
   const [surround, setSurround] = useState('keep');
   const [variants, setVariants] = useState(2);
   const [generating, setGenerating] = useState(false);
@@ -58,12 +72,6 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
   const [inquiryLoading, setInquiryLoading] = useState(false);
   const [inquirySuccess, setInquirySuccess] = useState(false);
   const [loadingTextIdx, setLoadingTextIdx] = useState(0);
-
-  // Step 3 drawing
-  const imgRef = useRef<HTMLImageElement>(null);
-  const [dragging, setDragging] = useState(false);
-  const dragStart = useRef<{ x: number; y: number } | null>(null);
-  const [liveRect, setLiveRect] = useState<Rect | null>(null);
 
   useEffect(() => {
     if (step !== 2) return;
@@ -109,71 +117,58 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
     reader.readAsDataURL(file);
   }, []);
 
-  const getPosRelativeToImg = (e: React.PointerEvent) => {
+  // Step 3: označavanje 4 kuta bazena
+  const imgRef = useRef<HTMLImageElement>(null);
+  const dragIdx = useRef<number | null>(null);
+
+  const relPos = (e: React.PointerEvent): Pt | null => {
     const el = imgRef.current;
     if (!el) return null;
     const r = el.getBoundingClientRect();
     return {
-      x: Math.min(Math.max(e.clientX - r.left, 0), r.width),
-      y: Math.min(Math.max(e.clientY - r.top, 0), r.height),
+      x: Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1),
+      y: Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1),
     };
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
     e.preventDefault();
-    const pos = getPosRelativeToImg(e);
-    if (!pos) return;
+    const pos = relPos(e);
+    const el = imgRef.current;
+    if (!pos || !el) return;
+    const r = el.getBoundingClientRect();
+    // Dodir blizu postojeće točke = povlačenje te točke.
+    const near = points.findIndex(p => Math.hypot((p.x - pos.x) * r.width, (p.y - pos.y) * r.height) < 28);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    dragStart.current = pos;
-    setDragging(true);
-    setLiveRect({ x: pos.x, y: pos.y, w: 0, h: 0 });
+    if (near >= 0) {
+      dragIdx.current = near;
+    } else if (points.length < 4) {
+      const next = [...points, pos];
+      setPoints(next.length === 4 ? orderQuad(next) : next);
+    }
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
-    if (!dragging || !dragStart.current) return;
-    const pos = getPosRelativeToImg(e);
+    if (dragIdx.current === null) return;
+    const pos = relPos(e);
     if (!pos) return;
-    setLiveRect({
-      x: Math.min(dragStart.current.x, pos.x),
-      y: Math.min(dragStart.current.y, pos.y),
-      w: Math.abs(pos.x - dragStart.current.x),
-      h: Math.abs(pos.y - dragStart.current.y),
-    });
+    const i = dragIdx.current;
+    setPoints(ps => ps.map((p, j) => (j === i ? pos : p)));
   };
 
-  const onPointerUp = (e: React.PointerEvent) => {
-    if (!dragging || !dragStart.current) return;
-    const pos = getPosRelativeToImg(e);
-    if (pos) {
-      const w = Math.abs(pos.x - dragStart.current.x);
-      const h = Math.abs(pos.y - dragStart.current.y);
-      if (w > 10 && h > 10) {
-        setRect({
-          x: Math.min(dragStart.current.x, pos.x),
-          y: Math.min(dragStart.current.y, pos.y),
-          w,
-          h,
-        });
-      }
-    }
-    setDragging(false);
-    setLiveRect(null);
-    dragStart.current = null;
+  const onPointerUp = () => {
+    if (dragIdx.current !== null) setPoints(ps => orderQuad(ps));
+    dragIdx.current = null;
   };
 
   const handleGenerate = async () => {
-    if (!photoUrl || !selectedPool || !rect) return;
+    if (!photoUrl || (!selectedPool && !custom) || !quadReady) return;
     setGenError('');
     setGenerating(true);
     try {
       const img = new Image();
       img.src = photoUrl;
       await new Promise<void>(resolve => { img.onload = () => resolve(); });
-
-      const renderedEl = imgRef.current!;
-      const renderedBounds = renderedEl.getBoundingClientRect();
-      const scaleX = img.naturalWidth / renderedBounds.width;
-      const scaleY = img.naturalHeight / renderedBounds.height;
 
       const canvas = document.createElement('canvas');
       canvas.width = img.naturalWidth;
@@ -184,10 +179,26 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
       const lw = Math.max(4, Math.round(img.naturalWidth * 0.006));
       ctx.strokeStyle = '#FF0000';
       ctx.lineWidth = lw;
-      ctx.strokeRect(rect.x * scaleX, rect.y * scaleY, rect.w * scaleX, rect.h * scaleY);
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      points.forEach((p, i) => {
+        const X = p.x * img.naturalWidth, Y = p.y * img.naturalHeight;
+        if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+      });
+      ctx.closePath();
+      ctx.stroke();
 
       const markedImage = canvas.toDataURL('image/jpeg', 0.9);
-      const res = await visualize({ markedImage, poolId: selectedPool.id, surround, variants });
+      let res;
+      if (custom) {
+        const linerSwatch = await fetch(swatchUrl(spec.linerId))
+          .then(r => (r.ok ? r.blob() : null))
+          .then(b => b && new Promise<string>(ok => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.readAsDataURL(b); }))
+          .catch(() => null);
+        res = await visualize({ markedImage, custom: spec, linerSwatch, surround, variants });
+      } else {
+        res = await visualize({ markedImage, poolId: selectedPool!.id, surround, variants });
+      }
       setResult(res);
       setSelectedImage(res.images?.[0] ?? '');
       setStep(4);
@@ -233,7 +244,8 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
         email: inquiryForm.email,
         location: inquiryForm.location,
         note: inquiryForm.note,
-        poolId: selectedPool?.id,
+        poolId: custom ? undefined : selectedPool?.id,
+        spec: custom ? specSummary(spec) : undefined,
         image: selectedImage,
       });
       setInquirySuccess(true);
@@ -249,7 +261,9 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
     setPhotoUrl(null);
     setPhotoAspect(4 / 3);
     setSelectedPool(null);
-    setRect(null);
+    setCustom(false);
+    setSpec(DEFAULT_SPEC);
+    setPoints([]);
     setResult(null);
     setSurround('keep');
     setVariants(2);
@@ -260,7 +274,6 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
     setGenError('');
   };
 
-  const displayRect = liveRect || rect;
 
   return (
     <div className="min-h-screen" style={{ color: '#ffffff' }}>
@@ -330,11 +343,30 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
         {step === 2 && (
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <button onClick={() => setStep(1)} className="p-2 rounded-xl hover:bg-white/5 transition-colors">
+              <button onClick={() => (custom ? setCustom(false) : setStep(1))} className="p-2 rounded-xl hover:bg-white/5 transition-colors">
                 <ChevronLeft className="w-5 h-5" style={{ color: T.cyan }} />
               </button>
-              <h2 className="text-2xl font-bold">Odabir modela bazena</h2>
+              <h2 className="text-2xl font-bold">{custom ? 'Betonski bazen po mjeri' : 'Odabir modela bazena'}</h2>
             </div>
+            {custom ? (
+              <CustomPoolForm spec={spec} onChange={setSpec} onNext={() => { setSelectedPool(null); setStep(3); }} />
+            ) : (<>
+            <button
+              onClick={() => { setSelectedPool(null); setCustom(true); }}
+              className="w-full rounded-2xl p-5 text-left flex items-center gap-4 transition-all hover:scale-[1.01]"
+              style={{ background: `${T.cyan}0F`, border: `1px solid ${T.cyan}4D` }}
+            >
+              <div className="grid grid-cols-2 gap-1 flex-shrink-0" style={{ width: 64 }}>
+                {['solid-moon', 'unique-tuscany-sand', 'motion-blue-sky', 'infinite-ocean-blue'].map(id => (
+                  <img key={id} src={swatchUrl(id)} alt="" className="w-full rounded" style={{ aspectRatio: '1', objectFit: 'cover' }} />
+                ))}
+              </div>
+              <div>
+                <p className="font-bold">Betonski bazen po mjeri</p>
+                <p className="text-sm" style={{ color: T.muted }}>Vi zadajete dimenzije, skimmere ili preljev, mlaznice, rasvjetu, stepenice i ELBE foliju.</p>
+              </div>
+            </button>
+            <p className="text-xs font-semibold tracking-widest" style={{ color: T.faint }}>ILI GOTOVI MODEL IZ KATALOGA</p>
             {catalogLoading ? (
               <div className="flex justify-center py-16">
                 <Loader2 className="w-8 h-8 animate-spin" style={{ color: T.cyan }} />
@@ -357,7 +389,7 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
                 {pools.map(pool => (
                   <button
                     key={pool.id}
-                    onClick={() => { setSelectedPool(pool); setStep(3); }}
+                    onClick={() => { setCustom(false); setSelectedPool(pool); setStep(3); }}
                     className="rounded-2xl overflow-hidden text-left transition-all hover:scale-[1.02]"
                     style={{
                       background: T.cardBg,
@@ -383,6 +415,7 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
                 ))}
               </div>
             )}
+            </>)}
           </div>
         )}
 
@@ -396,7 +429,8 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
               <h2 className="text-2xl font-bold">Označi mjesto bazena</h2>
             </div>
             <p className="text-sm" style={{ color: T.faint }}>
-              Povucite prstom ili mišem da označite gdje treba biti bazen.
+              Dodirnite 4 kuta budućeg bazena na fotografiji. Točku možete povući ako je treba pomaknuti.
+              {!quadReady && <b style={{ color: T.cyan }}> Označeno {points.length} od 4.</b>}
             </p>
 
             {/* Drawing area */}
@@ -414,26 +448,31 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
                 className="w-full block"
                 style={{ userSelect: 'none', pointerEvents: 'none', display: 'block' }}
               />
-              {displayRect && displayRect.w > 2 && displayRect.h > 2 && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: displayRect.x,
-                    top: displayRect.y,
-                    width: displayRect.w,
-                    height: displayRect.h,
-                    border: `2px dashed ${T.cyan}`,
-                    background: `${T.cyan}12`,
-                    pointerEvents: 'none',
-                    boxSizing: 'border-box',
-                  }}
-                />
+              {points.length > 0 && (
+                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ pointerEvents: 'none' }}>
+                  {quadReady ? (
+                    <polygon points={points.map(p => `${p.x * 100},${p.y * 100}`).join(' ')}
+                      fill={`${T.cyan}26`} stroke={T.cyan} strokeWidth={2} vectorEffect="non-scaling-stroke" strokeDasharray="6 4" />
+                  ) : points.length > 1 && (
+                    <polyline points={points.map(p => `${p.x * 100},${p.y * 100}`).join(' ')}
+                      fill="none" stroke={T.cyan} strokeWidth={2} vectorEffect="non-scaling-stroke" strokeDasharray="6 4" />
+                  )}
+                </svg>
               )}
+              {points.map((p, i) => (
+                <div key={i} className="absolute flex items-center justify-center rounded-full text-xs font-bold"
+                  style={{
+                    left: `${p.x * 100}%`, top: `${p.y * 100}%`, width: 26, height: 26, transform: 'translate(-50%,-50%)',
+                    background: T.cyan, color: '#000', boxShadow: '0 0 0 3px rgba(0,0,0,0.35)', pointerEvents: 'none',
+                  }}>
+                  {i + 1}
+                </div>
+              ))}
             </div>
 
             <div className="flex justify-end">
               <button
-                onClick={() => { setRect(null); setLiveRect(null); }}
+                onClick={() => setPoints([])}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm transition-colors"
                 style={{ color: T.muted, background: 'rgba(255,255,255,0.04)' }}
               >
@@ -497,9 +536,9 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
 
             <button
               onClick={handleGenerate}
-              disabled={!rect}
+              disabled={!quadReady}
               className="w-full py-4 rounded-2xl font-semibold text-lg transition-all"
-              style={rect
+              style={quadReady
                 ? { background: T.accent, color: '#000000', boxShadow: '0 8px 30px rgba(79,195,240,0.35)', cursor: 'pointer' }
                 : { background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.2)', cursor: 'not-allowed' }
               }
@@ -602,7 +641,20 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
               </div>
             ); })()}
 
-            {selectedPool?.dimensions && (
+            {custom && (() => { const f = findLiner(spec.linerId); return (
+              <div className="rounded-2xl p-4 flex gap-4 items-start" style={{ background: T.cardBg, border: T.cardBorder }}>
+                {f && <img src={swatchUrl(spec.linerId)} alt={`ELBE ${f.line.name} ${f.liner.name}`} className="w-16 h-16 rounded-xl object-cover flex-shrink-0" />}
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: T.cyan }}>Vaša specifikacija</p>
+                  <p className="text-sm whitespace-pre-line" style={{ color: T.muted }}>{specSummary(spec)}</p>
+                  <p className="text-xs mt-2" style={{ color: T.faint }}>Cijenu betonskog bazena dobivate ponudom.</p>
+                </div>
+              </div>
+            ); })()}
+
+            {custom ? (
+              <EquipmentSuggestionCard dimensions={`${spec.length} x ${spec.width} x ${spec.depth}`} shape={spec.shape === 'oval' ? 'Ovalni' : ''} onOpenShop={onOpenShop} />
+            ) : selectedPool?.dimensions && (
               <EquipmentSuggestionCard dimensions={selectedPool.dimensions} shape={selectedPool.shape} onOpenShop={onOpenShop} />
             )}
 
