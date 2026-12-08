@@ -621,6 +621,593 @@
   to = "/mondo-web/stranice/pro.html"
   status = 200
   force = true
+# Preostale stare adrese iz Search Consolea (izvoz 8. 12. 2026.) -> najbliža nova stranica ili kategorija webshopa
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/acqua-madre"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/activ-r-2001-stabilizator"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/amethyst1"
+  to = "/bazeni/compact"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/barcil-plus-new-formulation1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Alge"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/barsalt-device-for-electrolysis-up-to-150-m31"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Elektroliza"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biclor-56-granule-25-kg"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biclor-563"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biclor-565"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biclor-566"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biclor-63"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biclor-631"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bioacid2"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=pH%20regulacija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biochlor-pmc1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biosan"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biosan-10-lit"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biosan4"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biosol"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biostart"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biovitrum-ag-filtrat-1-3-mm-25-kg"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Filteri"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biovitrum-ag3"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Filteri"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biovitrum-ag4"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Filteri"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/biovitrum-sfere1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Filteri"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/blu-alc-plus-prasak-10-kg"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/blu-deluxe1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/borraccia3"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/borraccia5"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bp-biochlor"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/buste-monodose"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/buste-monodose1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/cf-cbpa-kompozitni-filter"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Filteri"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/chlorine-dispenser"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&proizvod=chlor-tabs-5kg"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/cloro-meno-liquido1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/cloro-meno-polvere"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/cloro-meno-polvere1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/control-metal-rx"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Doziranje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dds-3000-eco1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dds-3000-eco2"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dds-eco-wash1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dds-eco-wash3"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dds-granulare1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dds-multiaction1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dds-multiaction3"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/delivery-conditions"
+  to = "https://poolcare.mondo-acqua.hr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/detalji-racuna"
+  to = "https://poolcare.mondo-acqua.hr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/deterpool-10-lit1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/deterpool1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/deterpool2"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dosing-device-eng-oxi"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Doziranje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dosing-device-eng-p"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&proizvod=vg-93DYNPHNK"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dozirni-uredjaj-eng-oxi"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Doziranje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/dozirni-uredjaj-eng-p"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&proizvod=vg-93DYNPHNK"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/emerald1"
+  to = "/bazeni/compact"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/ergosan-profumato-light-10-lit"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/expo-ph-new-blu"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=pH%20regulacija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/expo-ph-new-blu2"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=pH%20regulacija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/expo-ph-plus-polvere"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=pH%20regulacija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/expo-ph-plus-polvere2"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=pH%20regulacija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/expo-ph-special1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=pH%20regulacija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/exposan-c91-10-lit"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/exposan-c912"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/exposan-rb11"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/exposan-rb12"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/floc-super-polvere"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Bistrenje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/gemini1"
+  to = "/bazeni/coral"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/icarus1"
+  to = "/bazeni/coral"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/ipoclor-301"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/kosarica"
+  to = "https://poolcare.mondo-acqua.hr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/mago1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/multifunkcionalne-tablete-200g-25-kg"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&proizvod=multitabs-5kg"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/multifunkcionalne-tablete-200g-5-kg"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&proizvod=multitabs-5kg"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/multifunzione-tripla-azione3"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&proizvod=multitabs-5kg"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/my-addresses"
+  to = "https://poolcare.mondo-acqua.hr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/opci-uvjet-koristenja"
+  to = "https://poolcare.mondo-acqua.hr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/orion1"
+  to = "/bazeni/coral"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/ossigeno-in-pastiglie-oxi-bar"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/ossigeno-in-pastiglie-oxi-bar1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/oxiclor-10-evolution"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/oxiclor-10-evolution1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/oxiclor-10-evolution2"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/pompa-peristaltica-eng-chrono1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Doziranje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/pools"
+  to = "/bazeni"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/septisol-10-lit1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/septisol-10-lit3"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/septisol-10-lit4"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/smartwater-essential-pack-con-watercare-in-omaggio1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/smartwater-essential-pack1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/smartwater-premium-frizz-pack"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/smartwater2"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/smartwater21"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/smartwater4"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/telepool-lc-professional"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Testiranje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/telescopic-pole-24-48-m"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&proizvod=vh-65412"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/ti-det"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/ti-wiz1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Odr%C5%BEavanje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/topaz1"
+  to = "/bazeni/compact"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/uv-c-nanotech-3-360-w-sea-water"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Elektroliza"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/velika-cetka"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Pribor%20za%20%C4%8Di%C5%A1%C4%87enje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/veliki-plovak-za-klor-za-tablete-od-200-g"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&proizvod=chlor-tabs-5kg"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/winter-p"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Dezinfekcija"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/usluge-i-proizvodi/tretman-bazenske-vode/no-klor-sistemi"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Elektroliza"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/usluge-i-proizvodi/tretman-bazenske-vode/soli-zivota"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Elektroliza"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/usluge-i-proizvodi/filtracija/biovitrum-sfere"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Filteri"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/usluge-i-proizvodi/dozirni-i-mjerni-aparati/mjerni-uredaji-i-analizatori/profesionalna-linija-analizatori"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Testiranje"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/chimica-della-piscina-barchemicals/disinfezione-e-pulizia-della-piscina/linea-premium-di-sale-della-vita"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Elektroliza"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/agri-i-legionella2/analizzatori"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop&kat=Testiranje"
+  status = 301
+  force = true
+# Cijele stare mape (talijanski/stari katalog) -> webshop
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/smartwater21"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/smartwater21/*"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/usluge-i-proizvodi"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/usluge-i-proizvodi/*"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/chimica-della-piscina-barchemicals"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/chimica-della-piscina-barchemicals/*"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/trattamenti1"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/trattamenti1/*"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/agri-i-legionella"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/agri-i-legionella/*"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/agri-i-legionella2"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/agri-i-legionella2/*"
+  to = "https://poolcare.mondo-acqua.hr/?stranica=webshop"
+  status = 301
+  force = true
 # Nepostojeća adresa: prava 404 sa stranicom „Stranica nije pronađena”, adresa ostaje
 [[redirects]]
   from = "https://www.mondo-acqua.hr/*"
