@@ -168,3 +168,42 @@ describe('PVC i katalog', () => {
     expect(mergeCatalog(DEMO_CATALOG, r.products).find((p) => p.sku === 'A1')?.supplier).toBe('Vagner Pool');
   });
 });
+
+import { BASE_CATALOG } from '../catalog/catalog';
+import { flowAtHead, selectPumps } from './pump';
+
+describe('Vagner katalog: filter i pumpa', () => {
+  it('8 × 4 × 1,5 m: prvi filter s potvrđenom površinom ≥ 0,343 m² i protokom ≥ 12 m³/h je Lissa 680 (0,36 m², 18 m³/h)', () => {
+    const d = computeDesign(base(), BASE_CATALOG, DEFAULT_RULES);
+    expect(d.filter?.product.sku).toBe('5FL0680');
+    expect(d.filter?.areaConfirmed).toBe(true);
+    expect(d.filterAlternative?.product.sku).toBeDefined();
+  });
+  it('interpolacija krivulje: FreeFlo 12 pri 9 m = 13 m³/h; izvan tablice = null', () => {
+    const c = BASE_CATALOG.find((p) => p.sku === '57FF012')!.specs.curve!;
+    expect(flowAtHead(c, 9)).toBe(13);
+    expect(flowAtHead(c, 14)).toBeNull();
+  });
+  it('Q 12 m³/h pri H 8 m: FreeFlo 12 potvrđen krivuljom; FreeFlo 9 (10,5 m³/h) eliminiran', () => {
+    const opts = selectPumps(12, 8, BASE_CATALOG);
+    expect(opts[0].product.sku).toBe('57FF012');
+    expect(opts[0].status).toBe('radna točka potvrđena krivuljom');
+    expect(opts.some((o) => o.product.sku === '57FF009')).toBe(false);
+  });
+  it('bez napora: pumpa nije potvrđena, samo kandidat', () => {
+    const d = computeDesign(base(), BASE_CATALOG, DEFAULT_RULES); // filterLossM = null → napor nepotpun
+    expect(d.pumps[0].status).not.toBe('radna točka potvrđena krivuljom');
+    expect(d.warnings.find((w) => w.code === 'PMP')).toBeDefined();
+  });
+  it('s gubitkom filtera napor je potpun i pumpa se bira po radnoj točki', () => {
+    const p = base(); p.filterLossM = 5;
+    const d = computeDesign(p, BASE_CATALOG, DEFAULT_RULES);
+    expect(d.headLoss.complete).toBe(true);
+    expect(d.pumps[0].status).toBe('radna točka potvrđena krivuljom');
+    expect(d.bom.find((l) => l.key === 'pump')?.sku).toBe(d.pumps[0].product.sku);
+  });
+  it('skimeri: veći od broja po protoku (12 m³/h/skimer) i po površini', () => {
+    const d = computeDesign(base(), BASE_CATALOG, DEFAULT_RULES);
+    expect(d.skimmers.qty).toBe(2); // po protoku 1, po površini 32/25 → 2
+  });
+});

@@ -6,7 +6,7 @@ import { DEFAULT_RULES, PVC_OD } from '../engine/rules';
 import { computeDesign } from '../engine/design';
 import { priceBom, eur } from '../engine/pricing';
 import { newProject, newRoute, uid, saveProject, listProjects, deleteProject, internalCsv, supplierCsv, download } from '../engine/project';
-import { DEMO_CATALOG, importCsv, mergeCatalog, type Product } from '../catalog/catalog';
+import { BASE_CATALOG as DEMO_CATALOG, importCsv, mergeCatalog, type Product } from '../catalog/catalog';
 import { Section, Chips, Num, Text, Toggle, Btn, chip, card, inputStyle } from './fields';
 import { SiteMarker } from './SiteMarker';
 import { openInvestorOffer } from './offer';
@@ -264,6 +264,13 @@ function Result({ p, up, design, totals, catalog, setCatalog }: { p: Project; up
         Napor (najnepovoljnija grana usisa + povrata + filter): <b>{design.headLoss.totalM != null ? `${design.headLoss.totalM} m` : 'nepotpuno'}</b>
         <p className="text-xs" style={{ color: T.faint }}>Usis {design.headLoss.suctionM ?? '—'} m · povrat {design.headLoss.returnM ?? '—'} m · filter {design.headLoss.filterM ?? 'nije uneseno'} · lokalni gubici nisu uključeni</p>
       </div>
+    </Section>
+    <Section title="PUMPA I FILTER (KANDIDATI IZ KATALOGA)" hint="Eliminacija prema zahtjevu, zatim rangiranje: potvrđena krivulja, manja ulazna snaga, niža cijena.">
+      {design.pumps.length === 0 && <p className="text-sm" style={{ color: T.muted }}>Nema pumpe u katalogu koja zadovoljava zahtjev.</p>}
+      {design.pumps.slice(0, 3).map((o, i) => (
+        <div key={o.product.sku} className="text-sm"><b>{i === 0 ? 'Odabrano: ' : 'Alternativa: '}</b>{o.product.name}<p className="text-xs" style={{ color: T.faint }}>{o.status} · {o.reason}</p></div>
+      ))}
+      {design.filterAlternative && <div className="text-sm pt-2"><b>Alternativni filter: </b>{design.filterAlternative.product.name}<p className="text-xs" style={{ color: T.faint }}>{design.filterAlternative.areaM2} m² {design.filterAlternative.areaConfirmed ? '(tehnički list)' : '(idealizirano)'}</p></div>}
     </Section>
     <Section title="ELEKTRO (PRELIMINARNO)">
       {design.electric.perLoad.map((l) => <div key={l.id} className="flex justify-between text-sm"><span style={{ color: T.muted }}>{l.label}</span><span>{l.kw ?? '—'} kW · {l.phases}~ · {l.currentA != null ? `${l.currentA} A` : 'struja nije izračunata'}</span></div>)}

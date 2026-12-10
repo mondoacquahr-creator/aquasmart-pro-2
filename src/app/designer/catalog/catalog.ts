@@ -160,3 +160,7 @@ export const mergeCatalog = (base: Product[], incoming: Product[]) => {
   incoming.forEach((p) => m.set(p.sku, p));
   return [...m.values()];
 };
+
+// Osnovni katalog: stvarni Vagner artikli + DEMO rezerva. Uvezeni CSV se dodaje preko mergeCatalog.
+import { VAGNER_CATALOG } from './vagner';
+export const BASE_CATALOG: Product[] = [...VAGNER_CATALOG, ...DEMO_CATALOG];
