@@ -8,6 +8,9 @@ import { T } from '../lib/theme';
 import { CustomPoolForm } from './CustomPoolForm';
 import { DEFAULT_SPEC, specSummary, swatchUrl, findLiner } from '../lib/elbeLiners';
 import type { CustomSpec } from '../lib/elbeLiners';
+import { FpPoolForm } from './FpPoolForm';
+import { DEFAULT_FP, fpSummary, cfSwatchUrl, findCfLiner } from '../lib/fpPools';
+import type { FpSpec } from '../lib/fpPools';
 
 // Točka označena na fotografiji, u udjelima širine i visine (0–1).
 interface Pt {
@@ -57,6 +60,9 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
   // Betonski bazen po mjeri (umjesto modela iz kataloga)
   const [custom, setCustom] = useState(false);
   const [spec, setSpec] = useState<CustomSpec>(DEFAULT_SPEC);
+  // Montažni FP bazen s izborom CF folije
+  const [fp, setFp] = useState(false);
+  const [fpSpec, setFpSpec] = useState<FpSpec>(DEFAULT_FP);
   const [points, setPoints] = useState<Pt[]>([]);
   const quadReady = points.length === 4;
   const [surround, setSurround] = useState('keep');
@@ -162,7 +168,7 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
   };
 
   const handleGenerate = async () => {
-    if (!photoUrl || (!selectedPool && !custom) || !quadReady) return;
+    if (!photoUrl || (!selectedPool && !custom && !fp) || !quadReady) return;
     setGenError('');
     setGenerating(true);
     try {
@@ -190,12 +196,12 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
 
       const markedImage = canvas.toDataURL('image/jpeg', 0.9);
       let res;
-      if (custom) {
-        const linerSwatch = await fetch(swatchUrl(spec.linerId))
+      if (custom || fp) {
+        const linerSwatch = await fetch(fp ? cfSwatchUrl(fpSpec.linerId) : swatchUrl(spec.linerId))
           .then(r => (r.ok ? r.blob() : null))
           .then(b => b && new Promise<string>(ok => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.readAsDataURL(b); }))
           .catch(() => null);
-        res = await visualize({ markedImage, custom: spec, linerSwatch, surround, variants });
+        res = await visualize(fp ? { markedImage, fp: fpSpec, linerSwatch, surround, variants } : { markedImage, custom: spec, linerSwatch, surround, variants });
       } else {
         res = await visualize({ markedImage, poolId: selectedPool!.id, surround, variants });
       }
@@ -244,8 +250,8 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
         email: inquiryForm.email,
         location: inquiryForm.location,
         note: inquiryForm.note,
-        poolId: custom ? undefined : selectedPool?.id,
-        spec: custom ? specSummary(spec) : undefined,
+        poolId: custom || fp ? undefined : selectedPool?.id,
+        spec: custom ? specSummary(spec) : fp ? fpSummary(fpSpec) : undefined,
         image: selectedImage,
       });
       setInquirySuccess(true);
@@ -263,6 +269,8 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
     setSelectedPool(null);
     setCustom(false);
     setSpec(DEFAULT_SPEC);
+    setFp(false);
+    setFpSpec(DEFAULT_FP);
     setPoints([]);
     setResult(null);
     setSurround('keep');
@@ -343,16 +351,18 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
         {step === 2 && (
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <button onClick={() => (custom ? setCustom(false) : setStep(1))} className="p-2 rounded-xl hover:bg-white/5 transition-colors">
+              <button onClick={() => (custom ? setCustom(false) : fp ? setFp(false) : setStep(1))} className="p-2 rounded-xl hover:bg-white/5 transition-colors">
                 <ChevronLeft className="w-5 h-5" style={{ color: T.cyan }} />
               </button>
-              <h2 className="text-2xl font-bold">{custom ? 'Betonski bazen po mjeri' : 'Odabir modela bazena'}</h2>
+              <h2 className="text-2xl font-bold">{custom ? 'Betonski bazen po mjeri' : fp ? 'Montažni FP bazen' : 'Odabir modela bazena'}</h2>
             </div>
             {custom ? (
               <CustomPoolForm spec={spec} onChange={setSpec} onNext={() => { setSelectedPool(null); setStep(3); }} />
+            ) : fp ? (
+              <FpPoolForm spec={fpSpec} onChange={setFpSpec} onNext={() => { setSelectedPool(null); setStep(3); }} />
             ) : (<>
             <button
-              onClick={() => { setSelectedPool(null); setCustom(true); }}
+              onClick={() => { setSelectedPool(null); setFp(false); setCustom(true); }}
               className="w-full rounded-2xl p-5 text-left flex items-center gap-4 transition-all hover:scale-[1.01]"
               style={{ background: `${T.cyan}0F`, border: `1px solid ${T.cyan}4D` }}
             >
@@ -364,6 +374,21 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
               <div>
                 <p className="font-bold">Betonski bazen po mjeri</p>
                 <p className="text-sm" style={{ color: T.muted }}>Vi zadajete dimenzije, skimmere ili preljev, mlaznice, rasvjetu, stepenice i ELBE foliju.</p>
+              </div>
+            </button>
+            <button
+              onClick={() => { setSelectedPool(null); setCustom(false); setFp(true); }}
+              className="w-full rounded-2xl p-5 text-left flex items-center gap-4 transition-all hover:scale-[1.01]"
+              style={{ background: `${T.cyan}0F`, border: `1px solid ${T.cyan}4D` }}
+            >
+              <div className="grid grid-cols-2 gap-1 flex-shrink-0" style={{ width: 64 }}>
+                {['std-jadransko-plavo', 'supd-plavi-mozaik', 'xtra-pijesak', 'cer-fidzi-siva'].map(id => (
+                  <img key={id} src={cfSwatchUrl(id)} alt="" className="w-full rounded" style={{ aspectRatio: '1', objectFit: 'cover' }} />
+                ))}
+              </div>
+              <div>
+                <p className="font-bold">Montažni FP bazen</p>
+                <p className="text-sm" style={{ color: T.muted }}>Ovalni ili pravokutni, 16 dimenzija od 5.030 €, s izborom folije.</p>
               </div>
             </button>
             <p className="text-xs font-semibold tracking-widest" style={{ color: T.faint }}>ILI GOTOVI MODEL IZ KATALOGA</p>
@@ -389,7 +414,7 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
                 {pools.map(pool => (
                   <button
                     key={pool.id}
-                    onClick={() => { setCustom(false); setSelectedPool(pool); setStep(3); }}
+                    onClick={() => { setCustom(false); setFp(false); setSelectedPool(pool); setStep(3); }}
                     className="rounded-2xl overflow-hidden text-left transition-all hover:scale-[1.02]"
                     style={{
                       background: T.cardBg,
@@ -641,6 +666,20 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
               </div>
             ); })()}
 
+            {fp && (() => { const f = findCfLiner(fpSpec.linerId); const pp = priceFor(fpSpec.model); return (
+              <div className="rounded-2xl p-4 flex gap-4 items-start" style={{ background: T.cardBg, border: T.cardBorder }}>
+                {f && <img src={cfSwatchUrl(fpSpec.linerId)} alt={`${f.line.name} ${f.liner.name}`} className="w-16 h-16 rounded-xl object-cover flex-shrink-0" />}
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: T.cyan }}>Vaš FP bazen</p>
+                  <p className="text-sm whitespace-pre-line" style={{ color: T.muted }}>{fpSummary(fpSpec)}</p>
+                  {pp && <p className="text-2xl font-extrabold mt-2">{fmtPrice(pp.price)} <span className="text-sm font-semibold" style={{ color: T.muted }}>s PDV-om</span></p>}
+                  {pp && <p className="text-sm" style={{ color: T.muted }}>Uključeno: {pp.includes}.</p>}
+                  {pp?.works ? <p className="text-sm mt-1" style={{ color: T.muted }}>Građevinski radovi (iskop, ploča, zatrpavanje) okvirno: <b className="text-white">{fmtPrice(pp.works)}</b></p> : null}
+                  <p className="text-xs mt-2" style={{ color: T.faint }}>Nadoplata za odabranu foliju ovisi o izboru. Točan iznos dobivate ponudom.</p>
+                </div>
+              </div>
+            ); })()}
+
             {custom && (() => { const f = findLiner(spec.linerId); return (
               <div className="rounded-2xl p-4 flex gap-4 items-start" style={{ background: T.cardBg, border: T.cardBorder }}>
                 {f && <img src={swatchUrl(spec.linerId)} alt={`ELBE ${f.line.name} ${f.liner.name}`} className="w-16 h-16 rounded-xl object-cover flex-shrink-0" />}
@@ -652,7 +691,7 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
               </div>
             ); })()}
 
-            {custom ? (
+            {fp ? null : custom ? (
               <EquipmentSuggestionCard dimensions={`${spec.length} x ${spec.width} x ${spec.depth}`} shape={spec.shape === 'oval' ? 'Ovalni' : ''} onOpenShop={onOpenShop} />
             ) : selectedPool?.dimensions && (
               <EquipmentSuggestionCard dimensions={selectedPool.dimensions} shape={selectedPool.shape} onOpenShop={onOpenShop} />
