@@ -10,6 +10,7 @@ import { BASE_CATALOG as DEMO_CATALOG, importCsv, mergeCatalog, type Product } f
 import { Section, Chips, Num, Text, Toggle, Btn, chip, card, inputStyle } from './fields';
 import { SiteMarker } from './SiteMarker';
 import { openInvestorOffer } from './offer';
+import { calibrateFromPool, distance } from '../engine/calibration';
 
 const STEPS = ['Projekt', 'Teren', 'Bazen', 'Trase', 'Oprema', 'Rezultat'] as const;
 const ROUTE_HR: Record<Route['kind'], string> = { suction: 'Usis', return: 'Povrat', drain: 'Odvod ispiranja', power: 'Napajanje', cable: 'Kabel do potrošača' };
@@ -122,6 +123,14 @@ export function DesignerPage() {
       {step === 3 && <>
         <Section title="STROJARNICA" hint="Visina se ne dodaje automatski u napor zatvorenog kruga; služi za provjeru usisa.">
           <Num label="Os pumpe iznad razine vode (+) / ispod (−)" unit="m" value={p.plantAboveWaterM} min={-5} max={10} onChange={(n) => up({ plantAboveWaterM: n })} />
+          {(() => {
+            const g = p.geometry, m = p.marks;
+            if (g.shape !== 'rect' || m.pool.length !== 4 || !g.length || !g.width || !m.plant) return <p className="text-xs" style={{ color: T.faint }}>Procjena udaljenosti s fotografije: označi 4 kuta pravokutnog bazena i strojarnicu te unesi duljinu i širinu.</p>;
+            const c = calibrateFromPool(m.pool, g.length, g.width);
+            if (!c.h) return <p className="text-xs" style={{ color: T.faint }}>{c.note}</p>;
+            const d = Math.min(...m.pool.map((k) => distance(c.h!, k, m.plant!)));
+            return <p className="text-sm" style={{ color: T.muted }}>Procjena s fotografije: najbliži kut bazena → strojarnica ≈ <b>{d.toFixed(1).replace('.', ',')} m</b> (ravna linija po tlu).<br /><span className="text-xs" style={{ color: T.faint }}>{c.note} Duljine trasa i dalje unosiš ručno.</span></p>;
+          })()}
         </Section>
         {p.routes.map((r) => {
           const rr = design.routes.find((x) => x.routeId === r.id);

@@ -207,3 +207,28 @@ describe('Vagner katalog: filter i pumpa', () => {
     expect(d.skimmers.qty).toBe(2); // po protoku 1, po površini 32/25 → 2
   });
 });
+
+import { homography, project, distance, calibrateFromPool } from './calibration';
+
+describe('Kalibracija ravnine (homografija)', () => {
+  // Sintetička perspektiva: poznata homografija svijet→slika, provjeravamo inverz
+  const Hw = [0.05, 0.01, 0.2, 0.0, 0.03, 0.3, 0.0, 0.04, 1];
+  const toImg = (X: number, Y: number) => { const w = Hw[6] * X + Hw[7] * Y + Hw[8]; return { x: (Hw[0] * X + Hw[1] * Y + Hw[2]) / w, y: (Hw[3] * X + Hw[4] * Y + Hw[5]) / w }; };
+  const W = [[0, 0], [8, 0], [8, 4], [0, 4]];
+  it('4 para: točna rekonstrukcija i udaljenost 10 m na ravnini', () => {
+    const h = homography(W.map(([X, Y]) => ({ img: toImg(X, Y), world: { x: X, y: Y } })))!;
+    const p = project(h, toImg(3, 2.5));
+    expect(p.x).toBeCloseTo(3, 6); expect(p.y).toBeCloseTo(2.5, 6);
+    expect(distance(h, toImg(0, 0), toImg(6, 8))).toBeCloseTo(10, 6);
+  });
+  it('degenerirane točke → null', () => {
+    expect(homography([0, 1, 2, 3].map((i) => ({ img: { x: i * 0.1, y: i * 0.1 }, world: { x: i, y: i } })))).toBeNull();
+  });
+  it('kalibracija iz bazena: bez kontrolne točke neprovjereno; s dobrom kontrolnom provjereno; s lošom nije', () => {
+    const corners = W.map(([X, Y]) => toImg(X, Y));
+    expect(calibrateFromPool(corners, 8, 4).verified).toBe(false);
+    expect(calibrateFromPool(corners, 8, 4, [{ img: toImg(12, 6), world: { x: 12, y: 6 } }]).verified).toBe(true);
+    const bad = calibrateFromPool(corners, 8, 4, [{ img: toImg(12, 6), world: { x: 13, y: 6 } }]);
+    expect(bad.verified).toBe(false); expect(bad.maxResidualM).toBeCloseTo(1, 1);
+  });
+});
