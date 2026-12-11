@@ -1,7 +1,10 @@
 # AquaSmart GeoCheck V0.4 — integracija u Projektant (11. 12. 2026.)
 
-## ❓ Pitanje (blokira stvarni dohvat čestice)
-**Dopustiti host `api.uredjenazemlja.hr`** u postavkama mreže (claude.ai → Settings → Capabilities). Bez toga se iz razvojnog okruženja ne može izvršiti `GetFeature`, a to je preduvjet za dohvat čestice po identitetu.
+## Status DGU-a (11. 12. 2026., 08:20)
+Host je dopušten (hvala). `capabilities` i `schema` dohvaćeni izravno, sirovi XML spremljen u `live/`.
+**`GetFeature` ne radi na strani DGU-a**: svaki upit (službeni bbox primjer, `resultType=hits`, `cp:CadastralZoning`) vraća HTTP 400
+`NoApplicableCode: ORA-01000: maximum open cursors exceeded` — greška njihove Oracle baze, ne našeg upita. Ponovljeno 5× kroz ~2 min.
+Sljedeći pokušaj: kasnije danas; ako potraje, prijaviti DGU-u (podaci za prijavu u `live/`).
 
 ## Što je napravljeno
 - Grana `feature/geocheck` (iznad `projektant-mvp`), **samo lokalno**, bez pusha i bez deploya.
@@ -15,7 +18,7 @@
 - Korak **„Čestica“** u Projektantu (isti `Project`, polje `geocheck`): identitet s k.o., uvoz GeoJSON-a (Polygon/MultiPolygon s rupama, EPSG:3765), vanjski tlocrt, skica s pomicanjem, rezultat, kandidat Kastav, ručni odmak, 8 stavki evidencije.
 - Testovi Projektanta + GeoCheck: **61/61** (vitest). Build prolazi. Provjereno u pregledniku na 360 px.
 
-## DGU WFS — što je potvrđeno (WebFetch sažetak, 11. 12. 2026.; nije sirovi XML)
+## DGU WFS — što je potvrđeno (sirovi XML u `live/`, 11. 12. 2026.)
 - GetCapabilities: WFS 2.0.0, GeoServer, pružatelj DGU, bez naknade i ograničenja pristupa.
 - Namespace `cp = http://inspire.ec.europa.eu/schemas/cp/4.0`; tipovi `cp:CadastralParcel` i `cp:CadastralZoning` („Katastarska općina“), DefaultCRS `urn:ogc:def:crs:EPSG::3765`, bez OtherCRS.
 - GetFeature: `resultType` results/hits; izlazni formati uključuju GML 3.2 i **application/json**; `CountDefault 1000`; `ImplementsResultPaging TRUE`.
@@ -33,3 +36,5 @@
 1. Uz dopušteni host: `python dgu_probe.py bbox …`, zabilježiti stvarne `nationalCadastralReference`, osi, rupe/multipovršine; testirati dvije čestice istog broja u različitim k.o.; zatim filtar `PropertyIsEqualTo` po referenci.
 2. Backend proxy (Supabase edge funkcija) s allowlistom, timeoutom, limitom veličine, cacheom — tek nakon koraka 1.
 3. ISPU slojevi za Kastav, Punat, Rijeka; pilot 10 stvarnih provjera s projektantom prije javne objave.
+
+- `dgu_probe.py` sada ispisuje DGU-ovu poruku greške (OWS ExceptionReport, siguran parser) umjesto golog HTTP koda; +2 testa (11/11).
