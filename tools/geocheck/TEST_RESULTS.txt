@@ -1,0 +1,26 @@
+PASS pravokutnik 400 m2
+PASS bazen unutra, 6 m najmanja udaljenost
+PASS izvan granice
+PASS dodir granice
+PASS rotacija
+PASS konkavni poligon presijecanje
+PASS odbija samopresijecanje
+PASS odbija negativne dimenzije
+PASS GeoJSON EPSG3765
+PASS odbija stupnjeve
+PASS odbija rupe
+PASS 100 m2 samo kandidat
+PASS iznad 100 m2
+PASS javni bazen nije automatiziran
+PASS WFS URL
+PASS neograničen WFS upit odbijen
+16 tests passed
+PASS: Chromium mobile viewport, empty state, demo, setback, crossing, JSON export, no JavaScript page errors
+PASS: promjena identiteta briše geometriju i lokalne nalaze
+PASS: uvoz fiktivnog GML-a 400 m2, odmak 6 m
+PASS: odbija pogrešan CRS
+PASS: odbija neodabrane osi
+PASS: odbija DTD
+PASS: odbija kriva orijentacija
+
+LIVE DGU: NOT TESTED — DNS NameResolutionError; fixture only.
