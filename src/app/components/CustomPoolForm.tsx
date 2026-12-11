@@ -3,13 +3,13 @@ import { T } from '../lib/theme';
 import { ELBE_LINES, LABELS, swatchUrl, findLiner, suggestCounts } from '../lib/elbeLiners';
 import type { CustomSpec } from '../lib/elbeLiners';
 
-const chip = (on: boolean): React.CSSProperties => ({
+export const chip = (on: boolean): React.CSSProperties => ({
   background: on ? `${T.cyan}18` : 'rgba(255,255,255,0.04)',
   color: on ? T.cyan : T.muted,
   border: `1px solid ${on ? `${T.cyan}66` : 'rgba(255,255,255,0.08)'}`,
 });
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
       <p className="text-xs font-semibold tracking-widest mb-2" style={{ color: T.faint }}>{title}</p>
@@ -18,7 +18,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function Chips<K extends string>({ value, options, onChange }: { value: K; options: Record<K, string>; onChange: (k: K) => void }) {
+export function Chips<K extends string>({ value, options, onChange }: { value: K; options: Record<K, string>; onChange: (k: K) => void }) {
   return (
     <div className="flex flex-wrap gap-2">
       {(Object.keys(options) as K[]).map((k) => (

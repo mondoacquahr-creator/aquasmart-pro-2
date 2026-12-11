@@ -316,6 +316,72 @@ const buildCustom = (b: any) => {
   return { prompt };
 };
 
+// Montažni FP bazeni (cjenik mondo-acqua.hr) i CF group folije za njih.
+const FP_MODELS: Record<string, { shape: 'rect' | 'oval'; length: number; width: number }> = Object.fromEntries(
+  [
+    ['FP pravokutni 6,00 x 3,00', 'rect', 6, 3], ['FP pravokutni 7,00 x 3,50', 'rect', 7, 3.5], ['FP pravokutni 8,00 x 4,00', 'rect', 8, 4],
+    ['FP pravokutni 9,00 x 4,50', 'rect', 9, 4.5], ['FP pravokutni 10,00 x 5,00', 'rect', 10, 5],
+    ['FP ovalni 4,50 x 3,00', 'oval', 4.5, 3], ['FP ovalni 5,30 x 3,20', 'oval', 5.3, 3.2], ['FP ovalni 6,00 x 3,00', 'oval', 6, 3],
+    ['FP ovalni 6,00 x 3,20', 'oval', 6, 3.2], ['FP ovalni 6,23 x 3,60', 'oval', 6.23, 3.6], ['FP ovalni 7,00 x 3,50', 'oval', 7, 3.5],
+    ['FP ovalni 7,37 x 3,60', 'oval', 7.37, 3.6], ['FP ovalni 8,00 x 4,00', 'oval', 8, 4], ['FP ovalni 8,40 x 4,00', 'oval', 8.4, 4],
+    ['FP ovalni 9,16 x 4,60', 'oval', 9.16, 4.6], ['FP ovalni 11,00 x 5,50', 'oval', 11, 5.5],
+  ].map(([k, shape, length, width]) => [k, { shape, length, width }]) as any,
+);
+
+const CF_LINER_EN: Record<string, string> = {
+  'std-jadransko-plavo': 'smooth plain bright adriatic blue', 'std-svijetloplava': 'smooth plain pale light blue',
+  'std-bijela': 'smooth plain white', 'std-pjeskovita': 'smooth plain pale sand', 'std-siva': 'smooth plain medium grey',
+  'std-svijetlosiva': 'smooth plain light grey', 'std-tirkizno-zelena': 'smooth plain turquoise green', 'std-crna': 'smooth plain black',
+  'std-maslinasto-zelena': 'smooth plain olive green',
+  'sup-jadransko-plavo': 'smooth plain bright adriatic blue', 'sup-antracit': 'smooth plain anthracite grey',
+  'sup-svijetloplava': 'smooth plain pale light blue', 'sup-pjeskovita': 'smooth plain pale sand',
+  'sup-tirkizno-zelena': 'smooth plain turquoise green', 'sup-siva': 'smooth plain medium grey', 'sup-bijela': 'smooth plain white',
+  'supd-plavi-granit': 'printed blue granite', 'supd-granit-gris': 'printed grey granite', 'supd-crni-skriljevac': 'printed black slate',
+  'supd-plavi-mramor-carrara': 'printed large blue and white marble veins', 'supd-plavi-mramor': 'printed violet-blue marble',
+  'supd-pjescani-granit': 'printed sand granite', 'supd-zeleni-granit': 'printed dark green granite',
+  'supd-plavi-mozaik': 'printed blue mosaic tiles', 'supd-sivi-mozaik': 'printed grey mosaic tiles',
+  'supd-plavi-lomljeni-kamen': 'printed blue and beige broken stone mosaic', 'supd-plavi-stakleni-mozaik': 'printed dark blue and teal glass mosaic',
+  'xtra-ardoise': 'dark green-grey slate with embossed 3D stone texture', 'xtra-sivi-granit': 'grey granite with embossed 3D stone texture',
+  'xtra-plavi-granit': 'light blue granite with embossed 3D stone texture', 'xtra-pijesak': 'sand stone with embossed 3D texture',
+  'cer-bazalt': 'printed dark basalt large stone tiles', 'cer-fidzi-zelena': 'printed dark green large stone tiles',
+  'cer-fidzi-siva': 'printed grey large stone tiles', 'cer-fidzi-pijesak': 'printed brown and sand large stone tiles',
+  'cer-fidzi-plava': 'printed blue large stone tiles',
+};
+
+const buildFp = (b: any) => {
+  const model = FP_MODELS[String(b.model)] || FP_MODELS['FP ovalni 4,50 x 3,00'];
+  const install = pick(b.install, ['inground', 'semi', 'above'], 'inground');
+  const coping = pick(b.coping, ['light', 'dark', 'wood'], 'light');
+  const time = pick(b.time, ['day', 'dusk'], 'day');
+  const linerId = pick(b.linerId, Object.keys(CF_LINER_EN), 'std-jadransko-plavo');
+  const shapeEn = model.shape === 'oval' ? 'elongated oval (two semicircular ends joined by straight sides)' : 'rectangular';
+  const installEn = {
+    inground: `fully sunk into the ground, with ${{ light: 'light natural stone coping', dark: 'dark grey stone coping', wood: 'a wooden deck edge' }[coping]} around the rim at ground level`,
+    semi: `sunk about halfway into the ground; the upper part of the wall rises about 60 cm above the ground and is clad in ${{ light: 'light natural stone', dark: 'dark grey stone', wood: 'horizontal wooden boards' }[coping]}, with matching coping on top`,
+    above: 'standing on the ground, its whole outer wall clad in horizontal wooden boards, with a wooden coping and a few wooden steps leading up to it',
+  }[install];
+  const liner = CF_LINER_EN[linerId];
+  const timeEn = time === 'dusk'
+    ? 'Time of day: blue hour at dusk; the garden is softly darker and the pool water glows gently.'
+    : 'Time of day: natural daylight matching the original photo.';
+
+  const prompt = (surround: string, withSwatch: boolean) => [
+    'Edit the first image (a garden photo). A red four-sided outline marks where a new swimming pool goes; the pool must fit inside that outline exactly, in the perspective of the photo.',
+    `Build a ${shapeEn} prefabricated steel-wall swimming pool of ${model.length} x ${model.width} m, scaled correctly to the house and garden. It is ${installEn}.`,
+    withSwatch
+      ? `The pool floor and walls are lined with one seamless reinforced PVC liner, ${liner}. The second image is a swatch of that liner: reproduce its exact colour, pattern and texture on the whole pool interior, seen through clear water.`
+      : `The pool floor and walls are lined with one seamless reinforced PVC liner, ${liner}.`,
+    'The water colour follows naturally from the liner colour.',
+    'A stainless-steel pool ladder on one side, one white rectangular skimmer mouth just under the rim and two small white return jets in the wall. No built-in steps.',
+    `Surroundings: ${surround}.`,
+    timeEn,
+    'Keep everything outside the pool area unchanged (house, hedge, walls, sea, mountains, sky, framing) and remove the red outline.',
+    'Photorealistic architectural photograph, correct perspective, reflections and shadows. No text, no people.',
+  ].join(' ');
+
+  return { prompt };
+};
+
 registerRoute(app, 'post', '/visualize', async (c: any) => {
   const apiKey = Deno.env.get('GEMINI_API_KEY');
   if (!apiKey) return c.json({ error: 'AI vizualizacija još nije uključena.' }, 503);
@@ -324,7 +390,8 @@ registerRoute(app, 'post', '/visualize', async (c: any) => {
   const parcel = parseDataUrl(body.markedImage);
   if (!parcel) return c.json({ error: 'Učitajte fotografiju parcele.' }, 400);
   if (parcel.data.length > 8_000_000) return c.json({ error: 'Fotografija je prevelika.' }, 400);
-  const custom = body.custom && typeof body.custom === 'object' ? buildCustom(body.custom) : null;
+  const custom = body.fp && typeof body.fp === 'object' ? buildFp(body.fp)
+    : body.custom && typeof body.custom === 'object' ? buildCustom(body.custom) : null;
   const pool = custom ? null : await kv.get(`catalog:pools:${String(body.poolId || '')}`);
   if (!custom && (!pool || pool.active === false)) return c.json({ error: 'Odaberite bazen iz kataloga.' }, 400);
   const variants = Math.min(Math.max(Number(body.variants) || 2, 1), 3);
