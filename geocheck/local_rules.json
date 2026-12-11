@@ -1,0 +1,22 @@
+[
+  {
+    "id": "HR-KASTAV-PPUG-2026-ART27-8-POOL",
+    "municipality": "Kastav",
+    "plan": "PPUG Kastav, pročišćeni tekst",
+    "publication": "Službene novine Grada Kastva 3/2026, 12.3.2026.",
+    "reference": "čl. 27. st. 1. t. 8., str. 16",
+    "source": "https://kastav.hr/wp-content/uploads/2026/03/5.-Prostorni-plan-uredenja-Grada-Kastva-Procisceni-tekst-odredbi-za-provedbu-i-procisceni-graficki-dio.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": 3,
+    "scope": "Otvoreni bazen na građevnoj čestici slobodnostojeće obiteljske građevine; neposredna provedba plana u odgovarajućim zonama. Odmak uključuje granicu uz prometnicu ili javnu površinu.",
+    "status": "candidate",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene",
+      "točna zona i plan užeg područja",
+      "tip osnovne građevine",
+      "pravno relevantna građevna čestica",
+      "ostali uvjeti i posebni režimi"
+    ]
+  }
+]

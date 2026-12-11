@@ -1,0 +1,7 @@
+11.12.2026. — V0.3
+16/16 Node testova programske logike (regresija)
+9/9 Python unit testova DGU dijagnostičkog CLI-ja
+7/7 prethodnih Chromium provjera (1 skupna regresija + 6 V0.2)
+10/10 novih Chromium provjera V0.3 (lokalni kandidat, revizije, pomicanje, pogrešna referenca, odabir, JSON, reset identiteta, duplikati, pogrešni XML, DTD)
+Ukupno 42 uspješna testa/skupne provjere. Prvi test pomicanja bio je neuspješan, popravljen redraw i ponovljen uspješno. Svi WFS/GML testovi koriste sintetičke podatke.
+Live: dgu_probe.py capabilities -> URLError [Errno -3] Temporary failure in name resolution; exit 1. Nema realnog XML odgovora. Nije testiran dohvat stvarne čestice.

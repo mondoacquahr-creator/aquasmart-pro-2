@@ -50,6 +50,8 @@ export interface Marks { pool: Pt[]; plant?: Pt; power?: Pt; drain?: Pt; water?:
 
 export type ProjectStatus = 'nacrt' | 'preliminarno' | 'pregledao stručnjak' | 'izdano';
 
+import type { GeoCheckState } from '../geocheck/model';
+
 export interface Project {
   id: string;
   name: string;
@@ -78,6 +80,8 @@ export interface Project {
   updatedAt: string;
   ruleVersion: string;
   catalogVersion: string;
+  /** GeoCheck: čestica, geometrija, smještaj i evidencija (isti projekt kao vizualizator i troškovnik) */
+  geocheck?: GeoCheckState;
 }
 
 export type QtyStatus = 'izračunato' | 'tipska procjena' | 'ručno potvrđeno' | 'nedostaje podatak';

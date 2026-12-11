@@ -9,10 +9,12 @@ import { newProject, newRoute, uid, saveProject, listProjects, deleteProject, in
 import { BASE_CATALOG as DEMO_CATALOG, importCsv, mergeCatalog, type Product } from '../catalog/catalog';
 import { Section, Chips, Num, Text, Toggle, Btn, chip, card, inputStyle } from './fields';
 import { SiteMarker } from './SiteMarker';
+import { GeoCheckStep } from './GeoCheckStep';
+import { newGeoCheck } from '../geocheck/model';
 import { openInvestorOffer } from './offer';
 import { calibrateFromPool, distance } from '../engine/calibration';
 
-const STEPS = ['Projekt', 'Teren', 'Bazen', 'Trase', 'Oprema', 'Rezultat'] as const;
+const STEPS = ['Projekt', 'Teren', 'Čestica', 'Bazen', 'Trase', 'Oprema', 'Rezultat'] as const;
 const ROUTE_HR: Record<Route['kind'], string> = { suction: 'Usis', return: 'Povrat', drain: 'Odvod ispiranja', power: 'Napajanje', cable: 'Kabel do potrošača' };
 const FEATURES: [FeatureKey, string][] = [['salt', 'Elektroliza soli'], ['ph', 'pH regulacija'], ['heatpump', 'Dizalica topline'], ['lights', 'Podvodna rasvjeta'], ['cover', 'Pokrov / roleta'], ['counterflow', 'Protustrujno'], ['autofill', 'Automatska nadopuna']];
 const SEV_COLOR = { kritično: '#FF6B6B', upozorenje: '#FFD60A', info: 'rgba(255,255,255,0.55)' } as const;
@@ -74,7 +76,7 @@ export function DesignerPage() {
           </div>
           {projects.filter((x) => x.id !== p.id).map((x) => (
             <div key={x.id} className="flex items-center gap-2 text-sm">
-              <button className="flex-1 text-left px-3 py-2 rounded-xl" style={chip(false)} onClick={() => { setP(x); setStep(5); }}>
+              <button className="flex-1 text-left px-3 py-2 rounded-xl" style={chip(false)} onClick={() => { setP(x); setStep(6); }}>
                 {x.name || 'Bez naziva'} · {x.investor || '—'} · {new Date(x.updatedAt).toLocaleDateString('hr-HR')}
               </button>
               <button className="px-3 py-2 rounded-xl text-xs" style={chip(false)} onClick={() => { deleteProject(x.id); setProjects(listProjects()); }}>Obriši</button>
@@ -88,7 +90,9 @@ export function DesignerPage() {
         <SiteMarker photo={p.photo} marks={p.marks} onPhoto={(ph) => up({ photo: ph })} onMarks={(m) => up({ marks: m })} />
       </Section>}
 
-      {step === 2 && <>
+      {step === 2 && <GeoCheckStep geo={p.geocheck ?? newGeoCheck()} onChange={(g) => up({ geocheck: g })} waterLength={p.geometry.length} waterWidth={p.geometry.width} />}
+
+      {step === 3 && <>
         <Section title="KONSTRUKCIJA">
           <Chips value={p.geometry.kind} options={{ concrete: 'Betonski', shell: 'Poliesterska školjka', fp: 'Montažni FP' }} onChange={(k) => geo({ kind: k, factoryVolumeM3: null, factoryVolumeConfirmed: false, modelName: undefined })} />
           <Chips value={p.geometry.circulation} options={{ skimmer: 'Skimerski', overflow: 'Preljevni' }} onChange={(k) => geo({ circulation: k })} />
@@ -120,7 +124,7 @@ export function DesignerPage() {
         <Calcs d={design} />
       </>}
 
-      {step === 3 && <>
+      {step === 4 && <>
         <Section title="STROJARNICA" hint="Visina se ne dodaje automatski u napor zatvorenog kruga; služi za provjeru usisa.">
           <Num label="Os pumpe iznad razine vode (+) / ispod (−)" unit="m" value={p.plantAboveWaterM} min={-5} max={10} onChange={(n) => up({ plantAboveWaterM: n })} />
           {(() => {
@@ -190,7 +194,7 @@ export function DesignerPage() {
         </Section>
       </>}
 
-      {step === 4 && <>
+      {step === 5 && <>
         <Section title="FUNKCIJE">
           <div className="grid gap-2 sm:grid-cols-2">
             {FEATURES.map(([k, l]) => <Toggle key={k} label={l} on={p.features.includes(k)} onChange={(b) => up({ features: b ? [...p.features, k] : p.features.filter((x) => x !== k) })} />)}
@@ -225,7 +229,7 @@ export function DesignerPage() {
         </Section>
       </>}
 
-      {step === 5 && <Result p={p} up={up} design={design} totals={totals} catalog={catalog} setCatalog={setCatalog} />}
+      {step === 6 && <Result p={p} up={up} design={design} totals={totals} catalog={catalog} setCatalog={setCatalog} />}
 
       <div className="flex gap-2 justify-between pt-2">
         <Btn onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}>Natrag</Btn>
