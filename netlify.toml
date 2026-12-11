@@ -502,6 +502,17 @@
   from = "https://www.mondo-acqua.hr/bazeni/slike/*"
   to = "/mondo-web/slike/:splat"
   status = 200
+# AI vizualizator na glavnoj domeni (poveznica na poolcare otvarala je instaliranu Pool Care aplikaciju)
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/vizualizator"
+  to = "/index.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://poolcare.mondo-acqua.hr/vizualizator"
+  to = "https://www.mondo-acqua.hr/vizualizator"
+  status = 301
+  force = true
 # Kratka adresa za naljepnice s QR kodom: Android na Google Play, ostali u Pool Care
 [[redirects]]
   from = "https://www.mondo-acqua.hr/app"

@@ -40,6 +40,7 @@ export default function App() {
     try {
       const map: Record<string, Page> = { webshop: 'products', analiza: 'analysis', prijava: 'login', registracija: 'register', clan: 'member-register', vizualizator: 'visualizer' };
       const path = window.location.pathname.replace(/\/+$/, '');
+      if (path === '/vizualizator') return 'visualizer';
       if (path === '/uvjeti') return 'terms';
       if (path === '/povrat') return 'returns';
       if (path === '/raskid') return 'withdrawal';
