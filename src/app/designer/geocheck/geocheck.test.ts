@@ -86,12 +86,12 @@ describe('Identitet, revizije i zastarjeli nalazi', () => {
   });
   it('Kastav kandidat odredbe se ne primjenjuje automatski; Rijeka nema kandidata', () => {
     const c = ruleCandidates('Kastav'); expect(c).toHaveLength(1); expect(c[0].autoApply).toBe(false); expect(c[0].minimumSetbackM).toBe(3);
-    expect(ruleCandidates('Rijeka')).toHaveLength(0);
+    expect(ruleCandidates('Rijeka')[0].status).toBe('not-found'); expect(ruleCandidates('Zagreb')).toHaveLength(0);
     expect(evaluate(base()).setback.status).toBe('UNKNOWN');
   });
 });
 
-import { plainAnswer } from './model';
+import { plainAnswer, PGZ_JLS, normalizeMunicipality } from './model';
 describe('Kratki odgovor za klijenta', () => {
   const mk = (kind: any, L: number, W: number, muni = 'Kastav', center: [number, number] = [450010, 5020010]) => {
     let s = changeIdentity(newGeoCheck(), { municipality: muni, cadastralMunicipality: 'X', parcelNumber: '1' });
@@ -105,5 +105,22 @@ describe('Kratki odgovor za klijenta', () => {
   it('razmak 2 m < 3 m u Kastvu: prepreka', () => expect(plainAnswer(mk('private-buried', 8, 4, 'Kastav', [450006, 5020010])).tone).toBe('prepreka'));
   it('nadzemni: provjera, ne „bez dozvole“', () => { const a = plainAnswer(mk('above', 8, 4)); expect(a.tone).toBe('provjera'); expect(a.headline).not.toMatch(/bez građevinske/); });
   it('ukopani 12×9 = 108 m²: provjera i prekoračenje Kastva', () => expect(plainAnswer(mk('private-buried', 12, 9)).tone).toBe('prepreka'));
-  it('općina bez pravila: jasno rečeno da nije u bazi', () => expect(plainAnswer(mk('private-buried', 8, 4, 'Opatija')).conditions.join(' ')).toMatch(/još nisu u našoj bazi/));
+  it('mjesto izvan PGŽ: jasno rečeno da nije u bazi', () => expect(plainAnswer(mk('private-buried', 8, 4, 'Zagreb')).conditions.join(' ')).toMatch(/nije grad ni općina u Primorsko-goranskoj/));
+  it('općina bez pravila za bazen (Opatija): opći uvjeti i lokacijska informacija, bez provjere odmaka', () => {
+    const t = plainAnswer(mk('private-buried', 8, 4, 'Opatija')).conditions.join(' ');
+    expect(t).toMatch(/nismo pronašli posebno pravilo/); expect(t).not.toMatch(/zadovoljava/);
+  });
+  it('svih 36 JLS u PGŽ ima zapis, nazivi se normaliziraju', () => {
+    expect(PGZ_JLS).toHaveLength(36);
+    expect(normalizeMunicipality('Grad Opatija')).toBe('Opatija');
+    expect(normalizeMunicipality('opcina cavle')).toBe('Čavle');
+    expect(normalizeMunicipality('Malinska')).toBe('Malinska-Dubašnica');
+    expect(normalizeMunicipality('Zagreb')).toBeNull();
+  });
+  it('Čavle 1,5 m: razmak 1 m je prepreka', () => expect(plainAnswer(mk('private-buried', 8, 4, 'Općina Čavle', [450005, 5020010])).tone).toBe('prepreka'));
+  it('Novi Vinodolski: bez minimalnog odmaka, uvjet dvostrukog zida', () => {
+    const a = plainAnswer(mk('private-buried', 8, 4, 'Novi Vinodolski', [450005, 5020010]));
+    expect(a.tone).toBe('kandidat'); expect(a.conditions.join(' ')).toMatch(/dvostruki zid/);
+  });
+  it('Kastav: napomena o cesti ostaje', () => expect(plainAnswer(mk('private-buried', 8, 4)).conditions.join(' ')).toMatch(/prema cesti/));
 });

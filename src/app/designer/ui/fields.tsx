@@ -54,13 +54,15 @@ export function Num({ label, value, onChange, min, max, unit, placeholder }: { l
   );
 }
 
-export function Text({ label, value, onChange, multiline }: { label: string; value: string; onChange: (s: string) => void; multiline?: boolean }) {
+export function Text({ label, value, onChange, multiline, options }: { label: string; value: string; onChange: (s: string) => void; multiline?: boolean; options?: string[] }) {
+  const listId = options ? `dl-${label.replace(/\W+/g, '-')}` : undefined;
   return (
     <label className="block">
       <span className="text-xs font-semibold mb-1 block" style={{ color: T.faint }}>{label}</span>
       {multiline
         ? <textarea value={value} onChange={(e) => onChange(e.target.value)} rows={3} className="w-full px-3 py-3 rounded-xl" style={inputStyle} />
-        : <input value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-3 rounded-xl" style={inputStyle} />}
+        : <input value={value} list={listId} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-3 rounded-xl" style={inputStyle} />}
+      {options && <datalist id={listId}>{options.map((o) => <option key={o} value={o} />)}</datalist>}
     </label>
   );
 }

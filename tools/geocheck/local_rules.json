@@ -18,7 +18,8 @@
       "pravno relevantna građevna čestica",
       "ostali uvjeti i posebni režimi"
     ],
-    "maximumPoolAreaM2": 100
+    "maximumPoolAreaM2": 100,
+    "note": "Odmak od 3 m vrijedi i prema cesti ili javnoj površini."
   },
   {
     "id": "HR-VISKOVO-PPUO-2026-ART24-7-POOL",
@@ -30,13 +31,672 @@
     "checkedAt": "2026-12-11",
     "minimumSetbackM": null,
     "scope": "Otvoreni bazen dopušten unutar građevne čestice obiteljske, višeobiteljske i višestambene građevine. U pregledanom dijelu (do čl. 33.) nije pronađen poseban odmak za bazen; opći odmaci (h/2, min. 4 m, 7 m od javne ceste) napisani su za zgrade i pomoćne građevine.",
-    "status": "candidate",
+    "status": "allowed-no-setback",
     "autoApply": false,
     "reviewRequired": [
       "ostatak teksta nakon čl. 33. nije pregledan",
       "primjenjuju li se opći odmaci na bazen",
       "UPU za taj dio naselja",
       "aktualno važenje"
+    ]
+  },
+  {
+    "id": "HR-CAVLE-POOL",
+    "municipality": "Čavle",
+    "plan": "VII. izmjene i dopune PPUO Čavle",
+    "publication": "Službene novine Općine Čavle 8/2024, 10.5.2024.",
+    "reference": "čl. 23. t. 7. (TIP 1_OK) i čl. 28. t. 7.",
+    "source": "https://zavod.pgz.hr/sn_jls/Cavle/2024_08_1611_donosenje.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": 1.5,
+    "scope": "Otvoreni bazen kao pomoćna građevina uz obiteljsku kuću (slobodnostojeća TIP 1_OK, dvojna DV_OK_R); ne ulazi u ograničenje od 40 % za pomoćne građevine. Za tipove 2–4 OK bazen nije naveden.",
+    "status": "candidate",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-LOVRAN-POOL",
+    "municipality": "Lovran",
+    "plan": "Izmjene i dopune PPUO Lovran",
+    "publication": "Službene novine Općine Lovran 12/2020",
+    "reference": "odredbe o pomoćnim sadržajima (str. 267)",
+    "source": "https://zavod.pgz.hr/sn_jls/Lovran/2020_12_1431_donosenje.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": 1,
+    "scope": "„Minimalna udaljenost konstrukcije vanjskog bazena od ruba građevinske čestice je 1 m.“",
+    "status": "candidate",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-MALINSKA-DUBASNICA-POOL",
+    "municipality": "Malinska-Dubašnica",
+    "plan": "PPUO Malinska-Dubašnica, pročišćeni tekst odredbi",
+    "publication": "Službene novine PGŽ (sn.pgz.hr, odluka 46361)",
+    "reference": "čl. 22. st. 5. i 6.",
+    "source": "http://www.sn.pgz.hr/default.asp?Link=odluke&id=46361",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": 2,
+    "scope": "Pomoćne građevine slobodnostojeće, 1 m od susjednih čestica; iznimno bazeni najmanje 2,0 m od granice susjedne građevne čestice. Najmanja udaljenost pomoćne građevine od regulacijskog pravca 6,0 m.",
+    "status": "candidate",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ],
+    "note": "Bazen najmanje 2 m od susjedne čestice; pomoćne građevine najmanje 6 m od regulacijskog pravca."
+  },
+  {
+    "id": "HR-MOSCENICKA-DRAGA-POOL",
+    "municipality": "Mošćenička Draga",
+    "plan": "III. izmjene i dopune PPUO Mošćenička Draga",
+    "publication": "Službene novine Općine Mošćenička Draga (2021./2022.)",
+    "reference": "uvjeti za obiteljske kuće (čl. 33.–35.)",
+    "source": "https://moscenicka-draga.hr/wp-content/uploads/docs-web/2021-08%20PPUO%20MD_Odredbe.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": 1,
+    "scope": "Iznimno najmanja udaljenost otvorenog bazena tlocrtne površine do 100 m², ukopanog u tlo, od ruba građevne čestice iznosi 1 m. Takav bazen ne ulazi u GBP obiteljske kuće.",
+    "status": "candidate",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica",
+      "IV. izmjene PPUO (prijedlog 3 m / 4 m od regulacijskog pravca)"
+    ],
+    "maximumPoolAreaM2": 100,
+    "note": "U tijeku su IV. izmjene: prijedlog podiže odmak na 3 m od međe i 4 m od ceste – provjeriti je li doneseno."
+  },
+  {
+    "id": "HR-NOVI-VINODOLSKI-POOL",
+    "municipality": "Novi Vinodolski",
+    "plan": "VI. izmjene i dopune PPUG Novi Vinodolski",
+    "publication": "Službene novine Grada Novi Vinodolski, 2.5.2025.",
+    "reference": "odredbe o udaljenostima, st. (3a)",
+    "source": "https://novi-vinodolski.hr/wp-content/uploads/2025/05/Odluka_u_PDF_formatu-3.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": 0,
+    "scope": "„Otvoreni bazeni mogu se graditi na granici građevne čestice uz uvjet gradnje dvostrukog zida prema susjednoj građevnoj čestici.“ (ranije: najmanje 4 m).",
+    "status": "candidate",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ],
+    "note": "Otvoreni bazen smije i na granicu čestice, uz dvostruki zid prema susjednoj čestici."
+  },
+  {
+    "id": "HR-PUNAT-POOL",
+    "municipality": "Punat",
+    "plan": "Izmjene i dopune PPUO Punat",
+    "publication": "Službene novine PGŽ (sn.pgz.hr, odluke 37834 i 41087)",
+    "reference": "čl. 23d. i uvjeti smještaja",
+    "source": "http://www.sn.pgz.hr/default.asp?Link=odluke&id=41087",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Bazen ukupne površine do 100 m² ukopan u tlo; smješta se unutar gradivog dijela građevne čestice i ne ulazi u kig. Iznimno na nagibu većem od 10 % izvan gradivog dijela, ali najviše 2 m od granice.",
+    "status": "candidate",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica",
+      "za koje zone vrijedi čl. 23d."
+    ],
+    "maximumPoolAreaM2": 100,
+    "note": "Bazen se smješta unutar gradivog dijela čestice (isti odmaci kao kuća); na terenu nagiba većem od 10 % iznimno do 2 m od granice."
+  },
+  {
+    "id": "HR-LOPAR-POOL",
+    "municipality": "Lopar",
+    "plan": "PPUO Lopar",
+    "publication": "Službene novine PGŽ (sn.pgz.hr, odluka 23998)",
+    "reference": "uvjeti za pomoćne građevine",
+    "source": "https://www.sn.pgz.hr/default.asp?Link=odluke&id=23998",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "„Postrojenja za održavanje i servisiranje bazena moraju biti udaljeni najmanje 2,5 m od granice građevne čestice.“ Pomoćne građevine najmanje 3,0 m od granice i 6,0 m od regulacijskog pravca. Prijedlog II. ID (2026.) izuzima ukopane bazene do 100 m² iz kig-a.",
+    "status": "partial",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ],
+    "note": "Strojarnica bazena najmanje 2,5 m od granice; pomoćne građevine 3 m od granice i 6 m od ceste. U izradi su II. izmjene plana."
+  },
+  {
+    "id": "HR-MATULJI-POOL",
+    "municipality": "Matulji",
+    "plan": "PPUO Matulji (izvorni tekst 2008.)",
+    "publication": "Službene novine PGŽ 36/2008; izmjene 46/11, 27/16, 20/17-pt, 31/17, 3/19, 6/21",
+    "reference": "čl. 3. i čl. 53.",
+    "source": "http://www.sn.pgz.hr/default.asp?Link=odluke&id=15271",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Bazeni do 24 m² ne ulaze u izgrađenost. Pomoćne građevine na istim udaljenostima kao osnovna (3 m), iznimno uz pisanu suglasnost susjeda najmanje 1 m. Provjereno na izvornom tekstu; kasnije izmjene nisu pregledane.",
+    "status": "partial",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica",
+      "izmjene 2011.–2021."
+    ],
+    "note": "Poseban odmak za bazen nije pronađen; pomoćne građevine 3 m od granice (uz suglasnost susjeda najmanje 1 m)."
+  },
+  {
+    "id": "HR-CRIKVENICA-POOL",
+    "municipality": "Crikvenica",
+    "plan": "PPUG Crikvenica, pročišćeni tekst",
+    "publication": "Službene novine Grada Crikvenice (pročišćeni tekst, 2020.)",
+    "reference": "uvjeti smještaja stambenih građevina",
+    "source": "https://www.crikvenica.hr/wp-content/uploads/2020/10/Prostorni-plan-uredenja-procisceni-tekst.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "„U sklopu građevne čestice mogu se predvidjeti sportski tereni, otvoreni bazeni, terase i sl.“ Poseban odmak za bazen nije pronađen.",
+    "status": "allowed-no-setback",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-BASKA-POOL",
+    "municipality": "Baška",
+    "plan": "PPUO Baška, pročišćeni tekst odredbi",
+    "publication": "2018.",
+    "reference": "pomoćne građevine uz stambenu građevinu",
+    "source": "http://www.baska.hr/wp-content/uploads/2018/06/Zaklju%C4%8Dak-Pro%C4%8Di%C5%A1%C4%87eni-tekst-Odredbi-za-provedbu-PPUO-Ba%C5%A1ka.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Bazen je naveden među pomoćnim građevinama stambene građevine. Pomoćne: najveća površina 50 m² (primjenjivost na bazen provjeriti), mogu do granice susjedne čestice, s otvorima 3 m, najmanje 5 m od regulacijskog pravca.",
+    "status": "allowed-no-setback",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica",
+      "vrijedi li ograničenje 50 m² i za bazen"
+    ],
+    "note": "Bazen je pomoćna građevina; pomoćne najmanje 5 m od regulacijskog pravca ceste."
+  },
+  {
+    "id": "HR-RIJEKA-POOL",
+    "municipality": "Rijeka",
+    "plan": "GUP Grada Rijeke",
+    "publication": "",
+    "reference": "",
+    "source": "https://www.rijeka.hr/teme-za-gradane/stanovanje-i-gradnja/urbanisticko-planiranje/prostorni-planovi/",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "U GUP-u nije pronađeno opće pravilo za bazen; pojedini UPU-i ga propisuju (npr. UPU Pavlovac: ukopani bazen 1,5 m od ruba čestice).",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-OPATIJA-POOL",
+    "municipality": "Opatija",
+    "plan": "PPUG Opatija (SN PGŽ 1/07, 56/12, 4/16, 8/16-pt; III. ID)",
+    "publication": "",
+    "reference": "",
+    "source": "https://www.opatija.hr/",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Pravilo za bazen uz obiteljsku kuću nije pronađeno u dostupnim tekstovima; dio naselja ima UPU.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-KOSTRENA-POOL",
+    "municipality": "Kostrena",
+    "plan": "PPUO Kostrena, pročišćeni tekst (SN Općine Kostrena 3/2025)",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/sn_jls/Kostrena/2025_03_1825_donosenje.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "U pročišćenom tekstu nije pronađeno pravilo za bazen uz stambenu građevinu.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-KRK-POOL",
+    "municipality": "Krk",
+    "plan": "PPUG Krk, pročišćeni tekst (SN PGŽ, odluka 42441)",
+    "publication": "",
+    "reference": "",
+    "source": "https://www.sn.pgz.hr/default.asp?Link=odluke&id=42441",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Pravilo za bazen uz obiteljsku kuću nije pronađeno.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-KRALJEVICA-POOL",
+    "municipality": "Kraljevica",
+    "plan": "PPUG Kraljevica",
+    "publication": "",
+    "reference": "",
+    "source": "https://www.kraljevica.hr/",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "U PPUG-u nije pronađeno; UPU 6 Uvala Scott ograničava bazen na 15 % čestice (turističke zone).",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-MALI-LOSINJ-POOL",
+    "municipality": "Mali Lošinj",
+    "plan": "PPUG Mali Lošinj (SN PGŽ 13/08, 13/12, 26/13, 5/14, 42/14)",
+    "publication": "",
+    "reference": "",
+    "source": "https://www.mali-losinj.hr/",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "U PPUG-u nije pronađeno; UPU-i propisuju bazen na najviše 20 % neizgrađenog dijela čestice.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-DOBRINJ-POOL",
+    "municipality": "Dobrinj",
+    "plan": "PPUO Dobrinj",
+    "publication": "",
+    "reference": "",
+    "source": "https://www.dobrinj.hr/Dokumenti/prostorni_plan_uredenja_opcina_dobrinj.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen (nenatkriveni bazen do 1 m iznad terena spominje se u izgrađenosti).",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-JELENJE-POOL",
+    "municipality": "Jelenje",
+    "plan": "PPUO Jelenje (IV. ID, SN Općine Jelenje 58/2023)",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/sn_jls/Jelenje/2023_58_1586_donosenje.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "U važećem tekstu nije potvrđeno; novi plan u javnoj raspravi (studeni 2025.) navodi bazen kao pomoćnu građevinu.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-BAKAR-POOL",
+    "municipality": "Bakar",
+    "plan": "PPUG Bakar",
+    "publication": "",
+    "reference": "",
+    "source": "https://www.bakar.hr/",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-OMISALJ-POOL",
+    "municipality": "Omišalj",
+    "plan": "PPUO Omišalj",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen uz obiteljsku kuću nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-VRBNIK-POOL",
+    "municipality": "Vrbnik",
+    "plan": "PPUO Vrbnik, pročišćeni tekst",
+    "publication": "",
+    "reference": "",
+    "source": "http://www.opcina-vrbnik.hr/wp-content/uploads/2021/03/PPUO-VRBNIK_PROCISCENI-ELABORAT-2.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-CRES-POOL",
+    "municipality": "Cres",
+    "plan": "PPU Grada Cresa",
+    "publication": "",
+    "reference": "",
+    "source": "https://www.cres.hr/",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-RAB-POOL",
+    "municipality": "Rab",
+    "plan": "PPUG Rab, pročišćeni tekst (SN PGŽ 15/25)",
+    "publication": "",
+    "reference": "",
+    "source": "https://www.rab.hr/",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Pročišćeni tekst odredbi nije bio dostupan za pregled.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-KLANA-POOL",
+    "municipality": "Klana",
+    "plan": "PPUO Klana (SN PGŽ 34/07 i izmjene)",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-VINODOLSKA-OPCINA-POOL",
+    "municipality": "Vinodolska općina",
+    "plan": "PPUO Vinodolske općine",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-DELNICE-POOL",
+    "municipality": "Delnice",
+    "plan": "PPU Delnice",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-CABAR-POOL",
+    "municipality": "Čabar",
+    "plan": "PPU Čabar",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-VRBOVSKO-POOL",
+    "municipality": "Vrbovsko",
+    "plan": "PPU Vrbovsko",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-BROD-MORAVICE-POOL",
+    "municipality": "Brod Moravice",
+    "plan": "PPU Brod Moravice",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-SKRAD-POOL",
+    "municipality": "Skrad",
+    "plan": "PPU Skrad",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-RAVNA-GORA-POOL",
+    "municipality": "Ravna Gora",
+    "plan": "PPU Ravna Gora",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-MRKOPALJ-POOL",
+    "municipality": "Mrkopalj",
+    "plan": "PPU Mrkopalj",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-FUZINE-POOL",
+    "municipality": "Fužine",
+    "plan": "PPU Fužine",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
+    ]
+  },
+  {
+    "id": "HR-LOKVE-POOL",
+    "municipality": "Lokve",
+    "plan": "PPU Lokve",
+    "publication": "",
+    "reference": "",
+    "source": "https://zavod.pgz.hr/planovi_i_izvjesca/registar-prostornih-planova",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Poseban odmak za bazen nije pronađen.",
+    "status": "not-found",
+    "autoApply": false,
+    "reviewRequired": [
+      "aktualno važenje i izmjene plana",
+      "točna zona i plan užeg područja (UPU)",
+      "tip osnovne građevine",
+      "stvarna građevna čestica"
     ]
   }
 ]

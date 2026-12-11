@@ -98,11 +98,27 @@ export function setEvidence(s: GeoCheckState, i: number, e: Omit<EvidenceItem, '
 export const isDocumented = (s: GeoCheckState, e: EvidenceItem) =>
   e.status !== 'UNKNOWN' && !!e.source.trim() && !!e.date && !!e.note.trim() && e.fingerprint === fingerprint(s);
 
-export interface LocalRule { id: string; municipality: string; reference: string; publication: string; source: string; checkedAt: string; minimumSetbackM: number | null; maximumPoolAreaM2?: number; scope: string; status: string; autoApply: boolean; reviewRequired: string[] }
+/** candidate = pronađen odmak/površina; allowed-no-setback = bazen dopušten, poseban odmak nije pronađen;
+ *  partial = pronađena samo opća pravila za pomoćne građevine; not-found = u pregledanim tekstovima nema pravila za bazen. */
+export type RuleStatus = 'candidate' | 'allowed-no-setback' | 'partial' | 'not-found';
+export interface LocalRule { id: string; municipality: string; plan?: string; reference: string; publication: string; source: string; checkedAt: string; minimumSetbackM: number | null; maximumPoolAreaM2?: number; note?: string; scope: string; status: RuleStatus; autoApply: boolean; reviewRequired: string[] }
 export const LOCAL_RULE_CANDIDATES = LOCAL_RULES as LocalRule[];
+/** Svih 36 gradova i općina Primorsko-goranske županije (abecedno). */
+export const PGZ_JLS = LOCAL_RULE_CANDIDATES.map((r) => r.municipality).sort((x, y) => x.localeCompare(y, 'hr'));
+const ALIAS: Record<string, string> = { vinodolska: 'Vinodolska općina', 'vinodolska opcina': 'Vinodolska općina', 'malinska': 'Malinska-Dubašnica', 'malinska dubasnica': 'Malinska-Dubašnica' };
+const fold = (s: string) => s.trim().toLocaleLowerCase('hr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[-–]/g, ' ').replace(/\s+/g, ' ');
+/** „Grad Opatija“, „opcina matulji“, „Malinska“ → službeni naziv JLS u PGŽ, ili null. */
+export function normalizeMunicipality(input: string): string | null {
+  const f = fold(input).replace(/^(grad|opcina)\s+/, '');
+  if (!f) return null;
+  if (ALIAS[f]) return ALIAS[f];
+  return PGZ_JLS.find((m) => fold(m) === f) ?? null;
+}
 /** Kandidati odredbi za JLS – nikad se ne primjenjuju automatski. */
-export const ruleCandidates = (municipality: string) =>
-  LOCAL_RULE_CANDIDATES.filter((r) => r.municipality.toLocaleLowerCase('hr') === municipality.trim().toLocaleLowerCase('hr'));
+export const ruleCandidates = (municipality: string) => {
+  const m = normalizeMunicipality(municipality);
+  return m ? LOCAL_RULE_CANDIDATES.filter((r) => r.municipality === m) : [];
+};
 
 export function nationalRegime(kind: PoolPlacement['kind'], footprintM2: number | null): { status: CheckStatus; text: string } {
   if (footprintM2 == null || !Number.isFinite(footprintM2) || footprintM2 <= 0) return { status: 'UNKNOWN', text: 'Nedostaju vanjske dimenzije bazena.' };
@@ -186,20 +202,26 @@ export function plainAnswer(s: GeoCheckState): PlainAnswer {
     headline = 'Ova vrsta zahvata nije automatizirana – potrebna je stručna provjera.';
     tone = 'provjera';
   }
-  if (rule) {
-    if (rule.maximumPoolAreaM2 != null) conditions.push(`${rule.municipality}: bazen najviše ${rule.maximumPoolAreaM2} m² (${rule.reference}).`);
-    if (rule.minimumSetbackM != null) conditions.push(`${rule.municipality}: najmanje ${String(rule.minimumSetbackM).replace('.', ',')} m od granice čestice, i prema cesti (${rule.reference}).`);
-    else conditions.push(`${rule.municipality}: otvoreni bazen je dopušten na čestici; poseban odmak za bazen nije pronađen – potvrditi u općini.`);
+  const m = (x: number) => String(x).replace('.', ',');
+  if (rule && rule.status === 'not-found') {
+    conditions.push(`${rule.municipality}: u prostornom planu nismo pronašli posebno pravilo za bazen – vrijede opći uvjeti plana (odmaci za pomoćne građevine), a točan odgovor daje lokacijska informacija.`);
+  } else if (rule) {
+    const ref = rule.reference ? ` (${rule.reference})` : '';
+    if (rule.maximumPoolAreaM2 != null) conditions.push(`${rule.municipality}: bazen najviše ${rule.maximumPoolAreaM2} m²${ref}.`);
+    if (rule.minimumSetbackM != null && rule.minimumSetbackM > 0) conditions.push(`${rule.municipality}: najmanje ${m(rule.minimumSetbackM)} m od granice čestice${ref}.`);
+    else if (rule.minimumSetbackM == null && rule.status === 'allowed-no-setback') conditions.push(`${rule.municipality}: otvoreni bazen je dopušten na čestici; poseban odmak za bazen nije pronađen – potvrditi u općini.`);
+    else if (rule.minimumSetbackM == null && !rule.note) conditions.push(`${rule.municipality}: poseban odmak za bazen nije pronađen – potvrditi u općini.`);
+    if (rule.note) conditions.push(`${rule.municipality}: ${rule.note[0].toLocaleLowerCase("hr") + rule.note.slice(1)}`);
     if (rule.maximumPoolAreaM2 != null && area != null && area > rule.maximumPoolAreaM2) { tone = 'prepreka'; conditions.push(`Uneseni bazen (${area.toLocaleString('hr-HR')} m²) veći je od ${rule.maximumPoolAreaM2} m².`); }
   } else if (muni) {
-    conditions.push(`Za ${muni} pravila o bazenu još nisu u našoj bazi – provjeravamo prostorni plan.`);
+    conditions.push(`„${muni}“ nije grad ni općina u Primorsko-goranskoj županiji – pravila za to područje nisu u našoj bazi.`);
   }
   const clr = r.geometry.assessment?.clearanceM;
   if (r.geometry.status === 'POTENTIAL_CONFLICT') { tone = 'prepreka'; conditions.push('Bazen prelazi ili dodiruje granicu čestice na skici.'); }
-  else if (clr != null && rule?.minimumSetbackM != null) {
+  else if (clr != null && rule && rule.status !== 'not-found' && rule.minimumSetbackM != null && rule.minimumSetbackM > 0) {
     const ok = clr + 1e-8 >= rule.minimumSetbackM;
     if (!ok) tone = 'prepreka';
-    conditions.push(`Na skici je bazen ${clr.toLocaleString('hr-HR', { maximumFractionDigits: 2 })} m od granice – ${ok ? 'zadovoljava' : 'NE zadovoljava'} ${String(rule.minimumSetbackM).replace('.', ',')} m (procjena, nije geodetska izmjera).`);
+    conditions.push(`Na skici je bazen ${clr.toLocaleString('hr-HR', { maximumFractionDigits: 2 })} m od granice – ${ok ? 'zadovoljava' : 'NE zadovoljava'} ${m(rule.minimumSetbackM)} m (procjena, nije geodetska izmjera).`);
   }
   conditions.push('Točnu zonu i eventualni detaljniji plan potvrđuje lokacijska informacija općine.');
   return { headline, conditions, nextStep: 'Zatražite lokacijsku informaciju (čl. 37. Zakona o prostornom uređenju) i povjerite glavni projekt ovlaštenom projektantu.', tone };

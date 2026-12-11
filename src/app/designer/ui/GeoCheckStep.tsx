@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { T } from '../../lib/theme';
 import { Section, Num, Text, Toggle, Chips, chip } from './fields';
 import type { GeoCheckState, CheckStatus, PoolPlacement } from '../geocheck/model';
-import { changeIdentity, changeDesign, setEvidence, evaluate, importGeoJson, isDocumented, TOPICS, fingerprint as fpOf, plainAnswer } from '../geocheck/model';
+import { changeIdentity, changeDesign, setEvidence, evaluate, importGeoJson, isDocumented, TOPICS, fingerprint as fpOf, plainAnswer, PGZ_JLS } from '../geocheck/model';
 import { rectangle } from '../geocheck/geometry';
 
 const ST: Record<CheckStatus, { label: string; color: string }> = {
@@ -42,7 +42,7 @@ export function GeoCheckStep({ geo, onChange, waterLength, waterWidth }: { geo: 
   return <>
     <Section title="ČESTICA" hint="Broj čestice nije jedinstven: obavezna je katastarska općina. Promjena identiteta briše geometriju i sve nalaze.">
       <div className="grid grid-cols-2 gap-3">
-        <Text label="Grad / općina" value={id.municipality} onChange={(v) => setId({ municipality: v })} />
+        <Text label="Grad / općina (PGŽ)" value={id.municipality} options={PGZ_JLS} onChange={(v) => setId({ municipality: v })} />
         <Text label="Katastarska općina (naziv/šifra)" value={id.cadastralMunicipality} onChange={(v) => setId({ cadastralMunicipality: v })} />
         <Text label="Broj čestice" value={id.parcelNumber} onChange={(v) => setId({ parcelNumber: v })} />
         <Text label="Nacionalna referenca (DGU, ručno provjerena)" value={id.nationalReference ?? ''} onChange={(v) => setId({ nationalReference: v || undefined })} />
@@ -104,7 +104,7 @@ export function GeoCheckStep({ geo, onChange, waterLength, waterWidth }: { geo: 
         <div key={t} className="text-sm pl-3" style={{ borderLeft: `3px solid ${ST[x.status].color}` }}><b style={{ color: ST[x.status].color }}>{t}: {ST[x.status].label}</b><p style={{ color: T.muted }}>{x.text}</p></div>
       ))}
       {r.candidates.map((c) => <div key={c.id} className="text-xs rounded-xl p-3" style={{ background: 'rgba(255,214,10,0.08)', color: T.muted }}>
-        <b>Kandidat odredbe (ne primjenjuje se automatski):</b> {c.reference}, {c.publication}: {c.scope} Navedeni odmak {c.minimumSetbackM} m. Provjeriti: {c.reviewRequired.join(', ')}. <a href={c.source} target="_blank" rel="noopener noreferrer" style={{ color: T.cyan }}>Službeni tekst</a>
+        <b>{c.status === 'not-found' ? 'Pregledano, pravilo za bazen nije pronađeno:' : 'Kandidat odredbe (ne primjenjuje se automatski):'}</b> {[c.plan, c.reference, c.publication].filter(Boolean).join(', ')}{c.plan || c.reference || c.publication ? ': ' : ''}{c.scope}{c.minimumSetbackM != null && c.status !== 'not-found' ? ` Odmak: ${String(c.minimumSetbackM).replace('.', ',')} m.` : ''} Provjeriti: {c.reviewRequired.join(', ')}. Pregledano {c.checkedAt}. <a href={c.source} target="_blank" rel="noopener noreferrer" style={{ color: T.cyan }}>Izvor</a>
       </div>)}
       <div className="grid grid-cols-2 gap-3">
         <Num label="Potvrđeni min. odmak" unit="m" value={geo.manualSetback?.metres ?? null} min={0} max={50} onChange={(n) => onChange({ ...geo, manualSetback: { metres: n, source: geo.manualSetback?.source ?? '', fingerprint: fpOf(geo) } })} />
