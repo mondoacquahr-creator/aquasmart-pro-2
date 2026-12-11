@@ -598,6 +598,11 @@
   status = 200
   force = true
 [[redirects]]
+  from = "https://www.mondo-acqua.hr/bazeni/provjera-gradnje"
+  to = "/mondo-web/stranice/provjera-gradnje.html"
+  status = 200
+  force = true
+[[redirects]]
   from = "https://www.mondo-acqua.hr/kljuc-u-ruke"
   to = "/mondo-web/stranice/kljuc-u-ruke.html"
   status = 200
