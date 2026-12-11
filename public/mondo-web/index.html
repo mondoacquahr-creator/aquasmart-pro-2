@@ -723,6 +723,41 @@ body{background:radial-gradient(ellipse at 20% -10%,#0A3550 0%,#05203A 45%,#020C
 @keyframes mwBreathe{from{transform:scale(1)}to{transform:scale(1.05)}}
 .mw-ringA,.mw-ringB{animation:mwBreathe 12s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.mw-bg i{animation:none}}
+
+/* === Dorada 21st (11. 12. 2026.): vremenska crta, prije/poslije, filter galerije, tablica === */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:tl}
+.tl li{display:grid;grid-template-columns:44px 1fr;gap:0 18px;position:relative;padding-bottom:34px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{counter-increment:tl;content:counter(tl);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--aqua);color:#04202b;font:800 1rem var(--display);grid-row:1/span 3;z-index:1}
+.tl li::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl h3{margin:8px 0 6px;font-size:1.12rem}
+.tl p{margin:0 0 12px;color:var(--muted);max-width:56ch}
+.tl figure{margin:0;border-radius:14px;overflow:hidden;max-width:520px;aspect-ratio:16/10;background:var(--bg-soft)}
+.tl img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:900px){.tl li{grid-template-columns:44px minmax(0,1fr) minmax(0,1.1fr);gap:0 26px;align-items:start}.tl li::before{grid-row:1}.tl figure{grid-column:3;grid-row:1/span 2;width:100%}.tl h3,.tl p{grid-column:2}}
+.pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.ppc{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg-soft)}
+.ppc-img{position:relative;aspect-ratio:4/3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ppc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+.ppc-img img.after{opacity:0}.ppc[data-s="poslije"] .ppc-img img.after{opacity:1}
+.ppc-tag{position:absolute;left:12px;top:12px;background:rgba(2,13,18,.72);color:#fff;font:700 .74rem var(--display);padding:5px 11px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+.ppc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px}
+.ppc-bar h3{margin:0;font-size:1rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.seg button{border:0;background:none;color:var(--muted);font:700 .82rem var(--display);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--aqua);color:#04202b}
+.seg button:focus-visible,.gf button:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ppc-img img{transition:none}}
+.gf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.gf button{border:1px solid var(--line);background:none;color:var(--ink);font:600 .86rem var(--display);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.gf button[aria-pressed="true"]{background:var(--aqua);border-color:var(--aqua);color:#04202b}
+.gf .n{opacity:.7;font-weight:500;margin-left:4px}
+.gallery figure[hidden]{display:none}
+.tbl-wrap.cmp tbody tr:not(.lnk):hover td{background:rgba(79,195,240,.06)}
+.tbl-wrap.cmp .lnk td{padding-top:14px}
+.tbl-wrap.cmp .lnk a{font:700 .86rem var(--display);color:var(--aqua-ink);text-decoration:none;white-space:nowrap}
+.tbl-wrap.cmp .lnk a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1084,18 +1119,12 @@ body{background:radial-gradient(ellipse at 20% -10%,#0A3550 0%,#05203A 45%,#020C
       <div class="btns"><a class="btn btn-primary" href="#upit">Zatražite ponudu →</a></div></div>
     <img src="slike/kur-more-keramika.jpg" alt="Završen betonski bazen s keramikom i pogledom na more" loading="lazy">
   </div></div>
-  <div class="band dark"><div class="wrap"><div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-    <div class="step"><h3>Projekt i dozvole</h3><p>Smještaj bazena, priključci i potrebna dokumentacija.</p></div>
-    <div class="step"><h3>Iskop i građevinski radovi</h3><p>Iskop, podloga i betonska ploča po našim nacrtima.</p></div>
-    <div class="step"><h3>Ugradnja bazena</h3><p>Montaža školjke ili konstrukcije, najčešće u jednom danu, kad su iskop i ploča gotovi.</p></div>
-    <div class="step"><h3>Strojarnica i oprema</h3><p>Filter, pumpa, cijevi, rasvjeta i dezinfekcija.</p></div>
-    <div class="step"><h3>Rub, popločenje i okoliš</h3><p>Rubni kamen, staze i završni radovi.</p></div>
-    <div class="step"><h3>Punjenje i puštanje u rad</h3><p>Priprema vode i upute za korištenje.</p></div>
-  </div><p class="small" style="margin-top:22px">Opseg radova i cijena potvrđuju se ponudom za svaki projekt. Možete raditi i s vlastitim izvođačima.</p><div class="btns" style="margin-top:18px"><a class="btn btn-primary" href="#upit">Zatražite ponudu →</a></div></div></div>
+  <div class="band dark"><div class="wrap"><p class="eyebrow">Kako gradimo</p><h2 style="margin-bottom:28px">Šest koraka, jedan kontakt.</h2><ol class="tl"><li><h3>Projekt i dozvole</h3><p>Smještaj bazena, priključci i potrebna dokumentacija.</p></li><li><h3>Iskop i građevinski radovi</h3><p>Iskop, podloga i betonska ploča po našim nacrtima.</p><figure><img src="slike/r/65.jpg" alt="Iskop u kamenu" loading="lazy"></figure></li><li><h3>Ugradnja bazena</h3><p>Montaža školjke ili konstrukcije, najčešće u jednom danu, kad su iskop i ploča gotovi.</p><figure><img src="slike/r/302.jpg" alt="Kompozitna školjka u iskopu" loading="lazy"></figure></li><li><h3>Strojarnica i oprema</h3><p>Filter, pumpa, cijevi, rasvjeta i dezinfekcija.</p><figure><img src="slike/r/4.jpg" alt="Strojarnica bazena" loading="lazy"></figure></li><li><h3>Rub, popločenje i okoliš</h3><p>Rubni kamen, staze i završni radovi.</p><figure><img src="slike/r/rukavac-fp-poplocavanje.jpg" alt="Popločenje oko FP bazena" loading="lazy"></figure></li><li><h3>Punjenje i puštanje u rad</h3><p>Priprema vode i upute za korištenje.</p><figure><img src="slike/r/smg-napunjen.jpg" alt="Školjka zatrpana i napunjena" loading="lazy"></figure></li></ol><p class="small" style="margin-top:22px">Opseg radova i cijena potvrđuju se ponudom za svaki projekt. Možete raditi i s vlastitim izvođačima.</p><div class="btns" style="margin-top:18px"><a class="btn btn-primary" href="#upit">Zatražite ponudu →</a></div></div></div>
   <div class="band"><div class="wrap">
     <p class="eyebrow">Projekti korak po korak</p><h2 style="margin-bottom:24px">Od iskopa do prvog kupanja, na stvarnim projektima.</h2>
     <div class="projs" id="projKur"></div>
   </div></div>
+  <div class="band"><div class="wrap"><p class="eyebrow">Prije i poslije</p><h2 style="margin-bottom:8px">Od gradilišta do gotovog bazena.</h2><p class="lead" style="margin-bottom:22px">Stvarni projekti, naše fotografije. Dodirnite sliku ili odaberite Prije / Poslije.</p><div class="pp" data-pp></div></div></div>
   <div class="band soft"><div class="wrap">
     <p class="eyebrow">Strojarnica i oprema</p><h2 style="margin-bottom:24px">Uredna strojarnica: filter, pumpa, dezinfekcija.</h2>
     <div class="gallery" id="galleryStroj"></div>
@@ -1470,7 +1499,8 @@ body{background:radial-gradient(ellipse at 20% -10%,#0A3550 0%,#05203A 45%,#020C
     <div class="stack"><p class="crumb"><a href="#pocetna">Početna</a> · Galerija</p><h1>Naši radovi.</h1>
     <p class="lead">Bazeni koje smo izveli, opremili i održavamo, od gradilišta do zimovanja.</p></div>
   </div></div>
-  <div class="band"><div class="wrap"><div class="gallery" id="galleryAll"></div></div></div>
+  <div class="band"><div class="wrap"><p class="eyebrow">Prije i poslije</p><h2 style="margin-bottom:8px">Od gradilišta do gotovog bazena.</h2><p class="lead" style="margin-bottom:22px">Stvarni projekti, naše fotografije. Dodirnite sliku ili odaberite Prije / Poslije.</p><div class="pp" data-pp></div></div></div>
+  <div class="band soft"><div class="wrap"><p class="eyebrow">Galerija</p><h2 style="margin-bottom:16px">Svi radovi.</h2><div class="gf" id="galFilter" role="group" aria-label="Filtriraj galeriju"></div><div class="gallery" id="galleryAll"></div></div></div>
 </section>
 
 <!-- ============ O NAMA ============ -->
@@ -1927,7 +1957,7 @@ $set('gallerySpa', gHtml(SPA));
   document.addEventListener('click', e => {
     const im = e.target.closest('.gallery img, .pair img, .pv-main img'); if (!im) return;
     if (im.closest('.pv-main')) { const bs = [...im.closest('.pv').querySelectorAll('.pv-steps button')]; const fake = bs.map(b => ({ src: b.dataset.src, alt: b.dataset.cap, closest: () => null })); open(fake, bs.findIndex(b => b.hasAttribute('aria-current'))); return; }
-    const group = [...im.closest('.gallery, .pairs').querySelectorAll('img')];
+    const group = [...im.closest('.gallery, .pairs').querySelectorAll('img')].filter(x => !x.closest('[hidden]'));
     open(group, group.indexOf(im));
   });
   document.addEventListener('keydown', e => { if (!box) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') box.querySelector('.lb-n').click(); if (e.key === 'ArrowLeft') box.querySelector('.lb-p').click(); });
@@ -1970,6 +2000,52 @@ document.addEventListener('click', e => { const b = e.target.closest('.sl-b'); i
   document.querySelectorAll('.ba-mode button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.ba-mode button').forEach(x => x.setAttribute('aria-pressed', x === b));
     ba.querySelectorAll('.ba-after').forEach(i => i.classList.toggle('on', i.dataset.m === b.dataset.m)); })); })();
+/* Dorada 21st: prije/poslije, filter galerije, tablica usporedbe */
+(() => {
+  const PP = [
+    ['Rekonstrukcija ovalnog bazena', 'slike/r/opatija-pripremljen.jpg', 'Zatečeno stanje prije obnove', 'slike/r/71.jpg', 'Obnovljen bazen s novom folijom'],
+    ['Montažni FP, pravokutni', 'slike/r/16.jpg', 'Montaža čeličnog zida i folije', 'slike/r/fp-pravokutni-gotov.jpg', 'Gotov FP bazen s popločenjem'],
+    ['Montažni FP, ovalni', 'slike/r/104.jpg', 'Folija i punjenje', 'slike/r/99.jpg', 'Gotov ovalni FP bazen'],
+    ['Kompozitni bazen na padini', 'slike/r/196.jpg', 'Teren prije iskopa', 'slike/r/294.jpg', 'Gotov bazen s terasom od daske'],
+    ['Betonski bazen po mjeri', 'slike/r/matulji-beton.jpg', 'Betonska školjka i strojarnica', 'slike/r/matulji-gotov.jpg', 'Gotov bazen s keramikom'],
+  ];
+  const card = ([t, b, ba, a, aa]) => `<figure class="ppc" data-s="prije"><div class="ppc-img" role="button" tabindex="0" aria-label="${t}: prikaži poslije"><img src="${b}" alt="${t} – prije: ${ba}" loading="lazy"><img class="after" src="${a}" alt="${t} – poslije: ${aa}" loading="lazy"><span class="ppc-tag">Prije</span></div><figcaption class="ppc-bar"><h3>${t}</h3><span class="seg" role="group" aria-label="${t}"><button type="button" data-v="prije" aria-pressed="true">Prije</button><button type="button" data-v="poslije" aria-pressed="false">Poslije</button></span></figcaption></figure>`;
+  const set = (f, v) => { f.dataset.s = v; f.querySelector('.ppc-tag').textContent = v === 'prije' ? 'Prije' : 'Poslije'; f.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); f.querySelector('.ppc-img').setAttribute('aria-label', f.querySelector('h3').textContent + (v === 'prije' ? ': prikaži poslije' : ': prikaži prije')); };
+  document.querySelectorAll('[data-pp]').forEach(box => {
+    box.innerHTML = PP.map(card).join('');
+    box.addEventListener('click', e => {
+      const f = e.target.closest('.ppc'); if (!f) return;
+      const b = e.target.closest('.seg button');
+      if (b) set(f, b.dataset.v); else if (e.target.closest('.ppc-img')) set(f, f.dataset.s === 'prije' ? 'poslije' : 'prije');
+    });
+    box.addEventListener('keydown', e => { const im = e.target.closest('.ppc-img'); if (im && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); im.click(); } });
+  });
+
+  // Filter galerije: kategorije samo prema postojećim opisima fotografija (nepoznato ostaje samo u „Sve“)
+  const g = document.getElementById('galleryAll'), bar = document.getElementById('galFilter');
+  if (g && bar) {
+    // Vrsta iz izvora: popis BETON i imena datoteka (betonski-*, fp-*); održavanje samo po izričitom opisu
+    const betSet = new Set((typeof BETON !== 'undefined' ? BETON : []).map(x => x[0]));
+    const ODR = /^(Zimovanje|Sigurnosni pokrivač|Otvaranje sezone|Isporuka opreme)$/;
+    const figs = [...g.querySelectorAll('figure')];
+    figs.forEach(f => { const src = f.querySelector('img').getAttribute('src'), c = (f.querySelector('figcaption')?.textContent || '').trim();
+      f.dataset.cat = ODR.test(c) ? 'odrzavanje' : (betSet.has(src) || /\/betonski-/.test(src)) ? 'betonski' : /\/fp-/.test(src) ? 'fp' : 'ostalo'; });
+    const cats = [['sve', 'Sve'], ['betonski', 'Betonski'], ['fp', 'FP bazeni'], ['odrzavanje', 'Održavanje']];
+    const count = k => k === 'sve' ? figs.length : figs.filter(f => f.dataset.cat === k).length;
+    bar.innerHTML = cats.filter(([k]) => count(k)).map(([k, l], i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${l}<span class="n">${count(k)}</span></button>`).join('');
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); figs.forEach(f => { f.hidden = !(b.dataset.k === 'sve' || f.dataset.cat === b.dataset.k); }); });
+  }
+
+  // Tablica usporedbe: poveznice na modele ispod stupaca
+  const t = document.querySelector('.tbl-wrap.cmp table');
+  if (t && !t.querySelector('.lnk')) {
+    const L = [['#fp', 'FP modeli →'], ['#coral', 'CORAL modeli →'], ['#compact', 'COMPACT modeli →'], ['#po-mjeri', 'Po mjeri →']];
+    const tr = document.createElement('tr'); tr.className = 'lnk';
+    tr.innerHTML = '<td></td>' + L.map(([h, l]) => `<td><a href="${h}">${l}</a></td>`).join('');
+    t.tBodies[0].appendChild(tr);
+    tr.querySelectorAll('a').forEach(a => { const k = a.getAttribute('href').slice(1); if (typeof SLUG !== 'undefined' && SLUG[k] !== undefined) a.setAttribute('href', BASE + SLUG[k]); });
+  }
+})();
 route();
 </script>
 <script>
