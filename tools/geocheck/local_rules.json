@@ -8,7 +8,7 @@
     "source": "https://kastav.hr/wp-content/uploads/2026/03/5.-Prostorni-plan-uredenja-Grada-Kastva-Procisceni-tekst-odredbi-za-provedbu-i-procisceni-graficki-dio.pdf",
     "checkedAt": "2026-12-11",
     "minimumSetbackM": 3,
-    "scope": "Otvoreni bazen na građevnoj čestici slobodnostojeće obiteljske građevine; neposredna provedba plana u odgovarajućim zonama. Odmak uključuje granicu uz prometnicu ili javnu površinu.",
+    "scope": "Otvoreni bazen na građevnoj čestici slobodnostojeće obiteljske građevine; neposredna provedba plana u odgovarajućim zonama. Odmak uključuje granicu uz prometnicu ili javnu površinu. Pomoćne građevine do 50 m² BRP, ali bazeni mogu imati do 100 m². Isto pravilo 3 m vrijedi i za dvojne građevine (čl. 29. st. 1. t. 8.), a za višeobiteljske upućivanjem na čl. 27.",
     "status": "candidate",
     "autoApply": false,
     "reviewRequired": [
@@ -17,6 +17,26 @@
       "tip osnovne građevine",
       "pravno relevantna građevna čestica",
       "ostali uvjeti i posebni režimi"
+    ],
+    "maximumPoolAreaM2": 100
+  },
+  {
+    "id": "HR-VISKOVO-PPUO-2026-ART24-7-POOL",
+    "municipality": "Viškovo",
+    "plan": "PPUO Viškovo, pročišćeni tekst odredbi za provedbu",
+    "publication": "Službene novine Općine Viškovo 2/2026, 6.3.2026.",
+    "reference": "čl. 24.–26. t. 7. (otvoreni bazeni dopušteni na građevnoj čestici); čl. 5. t. 14. i čl. 23. st. 3. (ukopani bazen ne ulazi u kig ni u omjer pomoćnih sadržaja)",
+    "source": "https://opcina-viskovo.hr/sites/default/files/files/procisceni_tekst_odredbi_za_provedbu_ppuo.pdf",
+    "checkedAt": "2026-12-11",
+    "minimumSetbackM": null,
+    "scope": "Otvoreni bazen dopušten unutar građevne čestice obiteljske, višeobiteljske i višestambene građevine. U pregledanom dijelu (do čl. 33.) nije pronađen poseban odmak za bazen; opći odmaci (h/2, min. 4 m, 7 m od javne ceste) napisani su za zgrade i pomoćne građevine.",
+    "status": "candidate",
+    "autoApply": false,
+    "reviewRequired": [
+      "ostatak teksta nakon čl. 33. nije pregledan",
+      "primjenjuju li se opći odmaci na bazen",
+      "UPU za taj dio naselja",
+      "aktualno važenje"
     ]
   }
 ]
