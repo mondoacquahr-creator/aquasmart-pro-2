@@ -124,3 +124,11 @@ describe('Kratki odgovor za klijenta', () => {
   });
   it('Kastav: napomena o cesti ostaje', () => expect(plainAnswer(mk('private-buried', 8, 4)).conditions.join(' ')).toMatch(/prema cesti/));
 });
+
+import { readFileSync } from 'node:fs';
+describe('Javna stranica Provjera gradnje', () => {
+  it('koristi iste podatke kao GeoCheck (public/mondo-web/geocheck-pravila.json)', () => {
+    const a = readFileSync('tools/geocheck/local_rules.json', 'utf8'), b = readFileSync('public/mondo-web/geocheck-pravila.json', 'utf8');
+    expect(JSON.parse(b)).toEqual(JSON.parse(a));
+  });
+});

@@ -502,6 +502,11 @@
   from = "https://www.mondo-acqua.hr/bazeni/slike/*"
   to = "/mondo-web/slike/:splat"
   status = 200
+# Provjera gradnje: pravila o bazenima (isti zapis kao GeoCheck)
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/geocheck-pravila.json"
+  to = "/mondo-web/geocheck-pravila.json"
+  status = 200
 # AI vizualizator na glavnoj domeni (poveznica na poolcare otvarala je instaliranu Pool Care aplikaciju)
 [[redirects]]
   from = "https://www.mondo-acqua.hr/vizualizator"
