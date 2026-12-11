@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { T } from '../../lib/theme';
 import { Section, Num, Text, Toggle, Chips, chip } from './fields';
 import type { GeoCheckState, CheckStatus, PoolPlacement } from '../geocheck/model';
-import { changeIdentity, changeDesign, setEvidence, evaluate, importGeoJson, isDocumented, TOPICS, fingerprint as fpOf } from '../geocheck/model';
+import { changeIdentity, changeDesign, setEvidence, evaluate, importGeoJson, isDocumented, TOPICS, fingerprint as fpOf, plainAnswer } from '../geocheck/model';
 import { rectangle } from '../geocheck/geometry';
 
 const ST: Record<CheckStatus, { label: string; color: string }> = {
@@ -22,6 +22,7 @@ export function GeoCheckStep({ geo, onChange, waterLength, waterWidth }: { geo: 
   const [err, setErr] = useState('');
   const svgRef = useRef<SVGSVGElement>(null);
   const r = useMemo(() => evaluate(geo), [geo]);
+  const ans = useMemo(() => plainAnswer(geo), [geo]);
   const id = geo.identity, pl = geo.placement;
   const setId = (patch: Partial<typeof id>) => onChange(changeIdentity(geo, { ...id, ...patch }));
   const setPl = (patch: Partial<PoolPlacement>) => onChange(changeDesign(geo, { placement: { ...pl, ...patch } }));
@@ -89,6 +90,13 @@ export function GeoCheckStep({ geo, onChange, waterLength, waterWidth }: { geo: 
         </g>)}
         {pool && <polygon points={pool.map(view.P).join(' ')} fill={`${T.cyan}66`} stroke={T.cyan} strokeWidth={1.5} />}
       </svg>}
+    </Section>
+
+    <Section title="MOŽETE LI GRADITI BAZEN?">
+      <p className="text-base font-bold" style={{ color: ans.tone === 'kandidat' ? T.cyan : ans.tone === 'prepreka' ? ST.POTENTIAL_CONFLICT.color : ST.REVIEW_REQUIRED.color }}>{ans.headline}</p>
+      <ul className="text-sm space-y-1 list-disc pl-5" style={{ color: T.muted }}>{ans.conditions.map((c) => <li key={c}>{c}</li>)}</ul>
+      <p className="text-sm"><b>Sljedeći korak:</b> {ans.nextStep}</p>
+      <p className="text-xs" style={{ color: T.faint }}>Informativni sažetak prema propisima i prostornom planu; nije lokacijska informacija ni dozvola.</p>
     </Section>
 
     <Section title="REZULTAT (NIJE ODOBRENJE ZA GRAĐENJE)">

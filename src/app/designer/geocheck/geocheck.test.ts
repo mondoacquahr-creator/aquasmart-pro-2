@@ -90,3 +90,20 @@ describe('Identitet, revizije i zastarjeli nalazi', () => {
     expect(evaluate(base()).setback.status).toBe('UNKNOWN');
   });
 });
+
+import { plainAnswer } from './model';
+describe('Kratki odgovor za klijenta', () => {
+  const mk = (kind: any, L: number, W: number, muni = 'Kastav', center: [number, number] = [450010, 5020010]) => {
+    let s = changeIdentity(newGeoCheck(), { municipality: muni, cadastralMunicipality: 'X', parcelNumber: '1' });
+    return changeDesign(s, { geometry: { crs: 'EPSG:3765', parts: P(sq.map(([x, y]) => [450000 + x, 5020000 + y])), source: 't', verified: false }, placement: { outerLength: L, outerWidth: W, center, rotationDeg: 0, kind } });
+  };
+  it('ukopani 8×4 u Kastvu: kandidat, 3 m i 100 m², razmak 6 m zadovoljava', () => {
+    const a = plainAnswer(mk('private-buried', 8, 4));
+    expect(a.tone).toBe('kandidat'); expect(a.headline).toMatch(/bez građevinske dozvole/);
+    expect(a.conditions.join(' ')).toMatch(/3 m/); expect(a.conditions.join(' ')).toMatch(/zadovoljava 3 m/);
+  });
+  it('razmak 2 m < 3 m u Kastvu: prepreka', () => expect(plainAnswer(mk('private-buried', 8, 4, 'Kastav', [450006, 5020010])).tone).toBe('prepreka'));
+  it('nadzemni: provjera, ne „bez dozvole“', () => { const a = plainAnswer(mk('above', 8, 4)); expect(a.tone).toBe('provjera'); expect(a.headline).not.toMatch(/bez građevinske/); });
+  it('ukopani 12×9 = 108 m²: provjera i prekoračenje Kastva', () => expect(plainAnswer(mk('private-buried', 12, 9)).tone).toBe('prepreka'));
+  it('općina bez pravila: jasno rečeno da nije u bazi', () => expect(plainAnswer(mk('private-buried', 8, 4, 'Opatija')).conditions.join(' ')).toMatch(/još nisu u našoj bazi/));
+});

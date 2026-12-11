@@ -98,7 +98,7 @@ export function setEvidence(s: GeoCheckState, i: number, e: Omit<EvidenceItem, '
 export const isDocumented = (s: GeoCheckState, e: EvidenceItem) =>
   e.status !== 'UNKNOWN' && !!e.source.trim() && !!e.date && !!e.note.trim() && e.fingerprint === fingerprint(s);
 
-export interface LocalRule { id: string; municipality: string; reference: string; publication: string; source: string; checkedAt: string; minimumSetbackM: number; scope: string; status: string; autoApply: boolean; reviewRequired: string[] }
+export interface LocalRule { id: string; municipality: string; reference: string; publication: string; source: string; checkedAt: string; minimumSetbackM: number | null; maximumPoolAreaM2?: number; scope: string; status: string; autoApply: boolean; reviewRequired: string[] }
 export const LOCAL_RULE_CANDIDATES = LOCAL_RULES as LocalRule[];
 /** Kandidati odredbi za JLS – nikad se ne primjenjuju automatski. */
 export const ruleCandidates = (municipality: string) =>
@@ -157,4 +157,50 @@ export function importGeoJson(g: any, crsConfirmed: boolean): ParcelGeom {
   const parts: ParcelGeom = polys.map((rings) => ({ outer: strip(rings[0]), holes: rings.slice(1).map(strip) }));
   if (parts.some((p) => [p.outer, ...p.holes].some((r) => r.some((pt) => !inHtrsBounds(pt))))) throw Error('Očekuju se HTRS96/TM (EPSG:3765) E,N koordinate u metrima, ne WGS84.');
   return validParcel(parts);
+}
+
+/** Kratki odgovor za klijenta: „Možete li graditi bazen i pod kojim uvjetima?“ Nikad ne kaže „dopušteno“. */
+export interface PlainAnswer { headline: string; conditions: string[]; nextStep: string; tone: 'kandidat' | 'provjera' | 'prepreka' }
+export function plainAnswer(s: GeoCheckState): PlainAnswer {
+  const r = evaluate(s);
+  const { kind, outerLength: L, outerWidth: W } = s.placement;
+  const area = L && W ? L * W : null;
+  const rule = r.candidates[0];
+  const muni = s.identity.municipality.trim();
+  const conditions: string[] = [];
+  let headline: string; let tone: PlainAnswer['tone'];
+  if (kind === 'private-buried' && area != null && area <= 100) {
+    headline = 'Ukopani bazen do 100 m² u pravilu se gradi bez građevinske dozvole, uz glavni projekt.';
+    tone = 'kandidat';
+    conditions.push('Na čestici mora postojati legalna kuća (ili akt za njezinu gradnju); bazen je pomoćna građevina za njezine potrebe.');
+  } else if (kind === 'private-buried' && area != null) {
+    headline = 'Bazen veći od 100 m² ne ulazi u pojednostavljeni režim – potrebna je provjera vrste dozvole.';
+    tone = 'provjera';
+  } else if (kind === 'above') {
+    headline = 'Za nadzemni ili djelomično ukopani bazen pojednostavljeni režim ne vrijedi – potrebna je provjera.';
+    tone = 'provjera';
+  } else if (area == null) {
+    headline = 'Unesite vanjske mjere bazena za odgovor.';
+    tone = 'provjera';
+  } else {
+    headline = 'Ova vrsta zahvata nije automatizirana – potrebna je stručna provjera.';
+    tone = 'provjera';
+  }
+  if (rule) {
+    if (rule.maximumPoolAreaM2 != null) conditions.push(`${rule.municipality}: bazen najviše ${rule.maximumPoolAreaM2} m² (${rule.reference}).`);
+    if (rule.minimumSetbackM != null) conditions.push(`${rule.municipality}: najmanje ${String(rule.minimumSetbackM).replace('.', ',')} m od granice čestice, i prema cesti (${rule.reference}).`);
+    else conditions.push(`${rule.municipality}: otvoreni bazen je dopušten na čestici; poseban odmak za bazen nije pronađen – potvrditi u općini.`);
+    if (rule.maximumPoolAreaM2 != null && area != null && area > rule.maximumPoolAreaM2) { tone = 'prepreka'; conditions.push(`Uneseni bazen (${area.toLocaleString('hr-HR')} m²) veći je od ${rule.maximumPoolAreaM2} m².`); }
+  } else if (muni) {
+    conditions.push(`Za ${muni} pravila o bazenu još nisu u našoj bazi – provjeravamo prostorni plan.`);
+  }
+  const clr = r.geometry.assessment?.clearanceM;
+  if (r.geometry.status === 'POTENTIAL_CONFLICT') { tone = 'prepreka'; conditions.push('Bazen prelazi ili dodiruje granicu čestice na skici.'); }
+  else if (clr != null && rule?.minimumSetbackM != null) {
+    const ok = clr + 1e-8 >= rule.minimumSetbackM;
+    if (!ok) tone = 'prepreka';
+    conditions.push(`Na skici je bazen ${clr.toLocaleString('hr-HR', { maximumFractionDigits: 2 })} m od granice – ${ok ? 'zadovoljava' : 'NE zadovoljava'} ${String(rule.minimumSetbackM).replace('.', ',')} m (procjena, nije geodetska izmjera).`);
+  }
+  conditions.push('Točnu zonu i eventualni detaljniji plan potvrđuje lokacijska informacija općine.');
+  return { headline, conditions, nextStep: 'Zatražite lokacijsku informaciju (čl. 37. Zakona o prostornom uređenju) i povjerite glavni projekt ovlaštenom projektantu.', tone };
 }
