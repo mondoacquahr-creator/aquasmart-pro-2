@@ -217,6 +217,53 @@ const geminiImage = async (apiKey: string, parts: any[]): Promise<string | null>
   return `data:${d.mimeType || d.mime_type || 'image/png'};base64,${d.data}`;
 };
 
+// Folija mora izgledati jednako svugdje: bez manjeg "bordura" mozaika na vodnoj liniji.
+const UNIFORM_LINER = 'The lining covers the whole pool interior as one continuous, uniform surface: the same pattern at the same scale (the same tile or stone size) on the floor, on the walls under water and on the strip of wall above the waterline up to the coping. There is no separate waterline border, frieze or band of smaller or different tiles; only the light refraction of the water may change it slightly.';
+
+// ---------- Automatska provjera slike (drugi AI poziv) ----------
+type VizExpect = { lights?: number };
+type VizCheck = { ok: boolean; issues: string[] };
+const CHECK_MODEL = 'gemini-2.5-flash';
+
+const checkImage = async (apiKey: string, dataUrl: string, expect: VizExpect): Promise<VizCheck> => {
+  const img = parseDataUrl(dataUrl);
+  if (!img) return { ok: true, issues: [] };
+  const ask = [
+    'You inspect a photorealistic swimming pool visualization. Answer only with JSON:',
+    '{"underwater_lights": integer, "liner_uniform": boolean, "red_outline_visible": boolean}.',
+    'underwater_lights: number of round underwater lamp fixtures set in the pool walls (larger round lamps; do NOT count the small return jets, skimmer openings or reflections).',
+    'liner_uniform: true if the pool lining has the same pattern at the same scale above and below the waterline, false if there is a band or border of smaller or different tiles/pattern near the waterline or the tile size clearly changes.',
+    'red_outline_visible: true if any red marking lines are still visible in the image.',
+  ].join(' ');
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${CHECK_MODEL}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      body: JSON.stringify({
+        contents: [{ parts: [{ inline_data: { mime_type: img.mime, data: img.data } }, { text: ask }] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0 },
+      }),
+    });
+    if (!r.ok) { console.error('Check error', r.status); return { ok: true, issues: [] }; }
+    const j = await r.json();
+    const txt = (j?.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
+    const v = JSON.parse(txt);
+    const issues: string[] = [];
+    if (typeof expect.lights === 'number' && Number.isFinite(v.underwater_lights) && v.underwater_lights !== expect.lights) {
+      issues.push(`the previous attempt showed ${v.underwater_lights} underwater lights instead of exactly ${expect.lights}`);
+    }
+    if (v.liner_uniform === false) {
+      issues.push('the previous attempt had a waterline band of smaller tiles; the lining pattern must be identical in scale above and below the waterline');
+    }
+    if (v.red_outline_visible === true) issues.push('the red outline was still visible; remove it completely');
+    console.log('Viz check', JSON.stringify({ v, expect, issues: issues.length }));
+    return { ok: issues.length === 0, issues };
+  } catch (err) {
+    console.error('Check failed', String(err));
+    return { ok: true, issues: [] }; // provjera nikad ne blokira rezultat
+  }
+};
+
 // ---------- Betonski bazen po mjeri (specifikacija + ELBE folija) ----------
 const ELBE_LINER_EN: Record<string, string> = {
   'solid-smaragd': 'SOLID Smaragd: green-grey natural stone with 3D texture',
@@ -289,7 +336,9 @@ const buildCustom = (b: any) => {
     full: 'wide straight steps across the whole width of one short side, lined with the same membrane',
     ladder: 'a stainless-steel ladder on one long side instead of steps',
   }[stairs];
-  const lightEn = lights === 0 ? '' : ` ${lights} round flush underwater LED light${lights > 1 ? 's' : ''} in the walls about 60 cm below the water surface${time === 'dusk' ? `, switched on and glowing ${{ white: 'warm white', blue: 'blue', rgb: 'in soft changing colours (one shown in turquoise, one in violet)' }[lightColor]}` : ', switched off (daylight)'}.`;
+  const lightEn = lights === 0
+    ? ' There are no underwater lights in the pool.'
+    : ` Exactly ${lights} round flush underwater LED light${lights > 1 ? 's' : ''} (${lights === 1 ? 'one single lamp' : `${lights} lamps, no more and no fewer`}), ${lights > 1 ? 'evenly spaced ' : ''}in the long wall farthest from the camera about 60 cm below the water surface, so ${lights > 1 ? 'all of them are' : 'it is'} clearly visible; no other lights anywhere in the pool${time === 'dusk' ? `. The light${lights > 1 ? 's are' : ' is'} switched on and glowing ${{ white: 'warm white', blue: 'blue', rgb: 'in soft changing colours (one shown in turquoise, one in violet)' }[lightColor]}` : '. Daylight, so the light' + (lights > 1 ? 's are' : ' is') + ' switched off'}.`;
   const copingEn = { light: 'light natural stone coping', dark: 'dark grey stone coping', wood: 'wooden deck coping' }[coping];
   const timeEn = time === 'dusk'
     ? 'Time of day: blue hour at dusk; the garden is softly darker and the illuminated pool is the brightest element of the picture.'
@@ -303,9 +352,10 @@ const buildCustom = (b: any) => {
     withSwatch
       ? `The pool floor and walls are lined with an ELBE reinforced PVC pool membrane, ${liner}. The second image is a swatch of that membrane: reproduce its exact colour, pattern and texture on the whole pool interior, seen through clear water.`
       : `The pool floor and walls are lined with an ELBE reinforced PVC pool membrane, ${liner}.`,
+    UNIFORM_LINER,
     'The water colour follows naturally from the membrane colour (grey or sand stone gives a natural turquoise tint, dark membranes give deep water).',
     `It is ${systemEn}.`,
-    `${jets} small round white return inlet jet${jets > 1 ? 's' : ''} in the walls about 30 cm below the water surface.${lightEn}`,
+    `Exactly ${jets} small round white return inlet jet${jets > 1 ? 's' : ''} in the walls about 30 cm below the water surface.${lightEn}`,
     `${stairsEn[0].toUpperCase()}${stairsEn.slice(1)}. ${copingEn[0].toUpperCase()}${copingEn.slice(1)} around the edge.`,
     `Surroundings: ${surround}.`,
     timeEn,
@@ -313,7 +363,7 @@ const buildCustom = (b: any) => {
     'Photorealistic architectural photograph, correct perspective, reflections and shadows. No text, no people.',
   ].join(' ');
 
-  return { prompt };
+  return { prompt, expect: { lights } as VizExpect };
 };
 
 // Montažni FP bazeni (cjenik mondo-acqua.hr) i CF group folije za njih.
@@ -371,6 +421,7 @@ const buildFp = (b: any) => {
     withSwatch
       ? `The pool floor and walls are lined with one seamless reinforced PVC liner, ${liner}. The second image is a swatch of that liner: reproduce its exact colour, pattern and texture on the whole pool interior, seen through clear water.`
       : `The pool floor and walls are lined with one seamless reinforced PVC liner, ${liner}.`,
+    UNIFORM_LINER,
     'The water colour follows naturally from the liner colour.',
     'A stainless-steel pool ladder on one side, one white rectangular skimmer mouth just under the rim and two small white return jets in the wall. No built-in steps.',
     `Surroundings: ${surround}.`,
@@ -379,7 +430,7 @@ const buildFp = (b: any) => {
     'Photorealistic architectural photograph, correct perspective, reflections and shadows. No text, no people.',
   ].join(' ');
 
-  return { prompt };
+  return { prompt, expect: {} as VizExpect };
 };
 
 registerRoute(app, 'post', '/visualize', async (c: any) => {
@@ -417,7 +468,21 @@ registerRoute(app, 'post', '/visualize', async (c: any) => {
       ? [parcelPart0, { inline_data: { mime_type: swatch.mime, data: swatch.data } }, { text: custom.prompt(surround, true) }]
       : [parcelPart0, { text: custom.prompt(surround, false) }];
     const fallback = [parcelPart0, { text: custom.prompt(surround, false) }];
-    const one = async () => (await geminiImage(apiKey, parts)) || (swatch ? await geminiImage(apiKey, fallback) : null);
+    const gen = async (fix: string[]) => {
+      const add = fix.length ? [{ text: `Important corrections: ${fix.join('; ')}.` }] : [];
+      return (await geminiImage(apiKey, [...parts, ...add])) || (swatch ? await geminiImage(apiKey, [...fallback, ...add]) : null);
+    };
+    // Generiraj, provjeri; ako provjera nađe grešku, jedan ponovni pokušaj s ispravkom. Vraća bolju od dvije.
+    const one = async () => {
+      const first = await gen([]);
+      if (!first) return null;
+      const c1 = await checkImage(apiKey, first, custom.expect);
+      if (c1.ok) return first;
+      const second = await gen(c1.issues);
+      if (!second) return first;
+      const c2 = await checkImage(apiKey, second, custom.expect);
+      return c2.issues.length <= c1.issues.length ? second : first;
+    };
     const results = (await Promise.all(Array.from({ length: variants }, one))).filter(Boolean);
     if (results.length === 0) return c.json({ error: 'AI trenutno nije uspio izraditi sliku. Pokušajte ponovno ili koristite ručni način.' }, 502);
     await kv.set(counterKey, { n: used + results.length });
