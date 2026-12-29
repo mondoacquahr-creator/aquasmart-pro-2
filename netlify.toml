@@ -100,47 +100,47 @@
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/gemini"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/gemini"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/orion"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/orion"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/hit"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/hit"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/pegasus-s"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/pegasus-s"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/perseus"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/perseus"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/icarus"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/icarus"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/phoenix"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/phoenix"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/smart"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/smart"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/olympus"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/olympus"
   status = 301
   force = true
 [[redirects]]
@@ -221,7 +221,7 @@
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/phoenix1"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/phoenix"
   status = 301
   force = true
 [[redirects]]
@@ -442,7 +442,7 @@
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/pegasus-s1"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/pegasus-s"
   status = 301
   force = true
 [[redirects]]
@@ -536,6 +536,11 @@
   status = 200
   force = true
 [[redirects]]
+  from = "https://www.mondo-acqua.hr/dokumenti/*"
+  to = "/mondo-web/dokumenti/:splat"
+  status = 200
+  force = true
+[[redirects]]
   from = "https://www.mondo-acqua.hr/logo.png"
   to = "/mondo-web/logo.png"
   status = 200
@@ -575,6 +580,51 @@
 [[redirects]]
   from = "https://www.mondo-acqua.hr/bazeni/coral"
   to = "/mondo-web/stranice/coral.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bazeni/coral/gemini"
+  to = "/mondo-web/stranice/coral-gemini.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bazeni/coral/orion"
+  to = "/mondo-web/stranice/coral-orion.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bazeni/coral/hit"
+  to = "/mondo-web/stranice/coral-hit.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bazeni/coral/pegasus-s"
+  to = "/mondo-web/stranice/coral-pegasus-s.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bazeni/coral/perseus"
+  to = "/mondo-web/stranice/coral-perseus.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bazeni/coral/icarus"
+  to = "/mondo-web/stranice/coral-icarus.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bazeni/coral/phoenix"
+  to = "/mondo-web/stranice/coral-phoenix.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bazeni/coral/smart"
+  to = "/mondo-web/stranice/coral-smart.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.mondo-acqua.hr/bazeni/coral/olympus"
+  to = "/mondo-web/stranice/coral-olympus.html"
   status = 200
   force = true
 [[redirects]]
@@ -960,12 +1010,12 @@
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/gemini1"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/gemini"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/icarus1"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/icarus"
   status = 301
   force = true
 [[redirects]]
@@ -1010,7 +1060,7 @@
   force = true
 [[redirects]]
   from = "https://www.mondo-acqua.hr/orion1"
-  to = "/bazeni/coral"
+  to = "/bazeni/coral/orion"
   status = 301
   force = true
 [[redirects]]
