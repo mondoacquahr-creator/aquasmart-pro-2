@@ -932,7 +932,7 @@ select.gc{appearance:auto;min-height:46px}
       <thead><tr><th></th><th>FP <small>čelik + folija 0,8 mm</small></th><th>CORAL <small>GLASSROCK kompozit</small></th><th>COMPACT <small>keramika, 12 slojeva</small></th><th>Po mjeri <small>beton, skimer ili preljev</small></th></tr></thead>
       <tbody>
         <tr><td>Cijena s PDV-om</td><td><b>od 6.287,50 €</b></td><td><b>od 10.768 €</b></td><td><b>od 14.979 €</b></td><td><b>po projektu</b></td></tr>
-        <tr><td>Cijena na dan 10. 9. 2026.</td><td>od 5.030 €</td><td>od 10.768 €</td><td>od 14.979 €</td><td>po projektu</td></tr>
+        <tr><td>Cijena na dan 10. 9. 2026.</td><td>od 6.287,50 €</td><td>od 10.768 €</td><td>od 14.979 €</td><td>po projektu</td></tr>
         <tr><td>U cijeni</td><td>bazen, oprema, montaža i materijal</td><td>školjka, oprema, dostava</td><td>školjka, oprema, dostava</td><td>prema ponudi</td></tr>
         <tr><td>Osnovna oprema za rad</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><td>Ugrađene stepenice</td><td>–</td><td>✓</td><td>✓</td><td>po izboru</td></tr>
@@ -1170,7 +1170,7 @@ select.gc{appearance:auto;min-height:46px}
     <div class="stack"><p class="crumb"><a href="#pocetna">Početna</a> · Ključ u ruke</p>
       <h1>Ključ u ruke: od iskopa do prvog kupanja.</h1>
       <p class="lead">Jedan ugovor, jedan kontakt i jasan rok. Vi birate bazen, a mi koordiniramo sve radove.</p>
-      <ul class="pricelist" aria-label="Cijena bazena ključ u ruke"><li data-usluga="kljuc-u-ruke-fp" data-jedinica="kom"><span>FP bazen ključ u ruke</span><strong>od 8.162,50 €<small class="anchor">Cijena na dan 10. 9. 2026.: od 6.530 €</small></strong></li></ul>
+      <ul class="pricelist" aria-label="Cijena bazena ključ u ruke"><li data-usluga="kljuc-u-ruke-fp" data-jedinica="kom"><span>FP bazen ključ u ruke</span><strong>od 8.162,50 €<small class="anchor">Cijena na dan 10. 9. 2026.: od 8.162,50 €</small></strong></li></ul>
       <p class="small">Uključeno: bazen, oprema, montaža, iskop i ploča. Primjer: FP ovalni 4,50 × 3,00 m. Cijena s PDV-om; točna cijena ovisi o terenu i odabranom bazenu.</p>
       <div class="btns"><a class="btn btn-primary" href="#upit">Zatražite ponudu →</a></div></div>
     <img src="slike/kur-more-keramika.jpg" alt="Završen betonski bazen s keramikom i pogledom na more" loading="lazy">
@@ -1711,19 +1711,19 @@ const GAL = f => `https://mondo-acqua.hr/sites/315/upload/galleries/${f}`;
 const eur = s => s.replace(/,00$/, '');
 
 const TYPES = [
-  {href:'#fp', kicker:'Montažni', title:'FP bazeni', text:'Ovalni i pravokutni, čelična konstrukcija s folijom. Najpovoljniji ulaz u vlastiti bazen.', img:'slike/fp-ovalni-vrt.jpg', from:'6.287,50 €', was:'5.030 €', note:'s opremom i montažom, s PDV-om'},
+  {href:'#fp', kicker:'Montažni', title:'FP bazeni', text:'Ovalni i pravokutni, čelična konstrukcija s folijom. Najpovoljniji ulaz u vlastiti bazen.', img:'slike/fp-ovalni-vrt.jpg', from:'6.287,50 €', note:'s opremom i montažom, s PDV-om'},
   {href:'#coral', kicker:'Kompozitni', title:'CORAL', text:'Monolitna GLASSROCK školjka s izolacijom i integriranim stepenicama.', img:IMG('gemini-2'), from:'10.768 €', note:'s opremom i dostavom, s PDV-om'},
   {href:'#compact', kicker:'Keramički', title:'COMPACT', text:'Keramička školjka od 12 slojeva, 3D izgled kamena, montaža u jednom danu.', img:IMG('ruby-1'), from:'14.979 €', note:'s opremom i dostavom, s PDV-om'},
   {href:'#po-mjeri', kicker:'Po projektu', title:'Betonski i po mjeri', text:'Skimer ili preljev, cjelovita strojarnica, izvedba ključ u ruke.', img:'slike/betonski-keramika-preljev.jpg', from:'na upit', note:''},
 ];
 // Sidrena (dodatna) cijena – stanje na dan 10. 9. 2026. Pri promjeni cijene NE mijenjati ove iznose.
 const ANCHOR = 'Cijena na dan 10. 9. 2026.';
-const typeCard = t => `<a class="tcard" href="${t.href}"><img src="${t.img}" alt="${t.title}" loading="lazy"><div class="tb"><span class="kicker">${t.kicker}</span><h3>${t.title}</h3><p>${t.text}</p><p class="price">${t.from === 'na upit' ? 'Cijena na upit' : `od ${t.from} <span>${t.note}</span><small class="anchor">${ANCHOR}: od ${t.was || t.from}</small>`}</p></div></a>`;
+const typeCard = t => `<a class="tcard" href="${t.href}"><img src="${t.img}" alt="${t.title}" loading="lazy"><div class="tb"><span class="kicker">${t.kicker}</span><h3>${t.title}</h3><p>${t.text}</p><p class="price">${t.from === 'na upit' ? 'Cijena na upit' : `od ${t.from} <span>${t.note}</span><small class="anchor">${ANCHOR}: od ${t.from}</small>`}</p></div></a>`;
 $set('typeCards', TYPES.map(typeCard).join(''));
 document.querySelectorAll('[data-types]').forEach(el => el.innerHTML = TYPES.map(typeCard).join(''));
 
-const FP_RECT = [['6,00 × 3,00','5.625,00','2.337,50','7.962,50','2.875','6.370,00'],['7,00 × 3,50','6.087,50','2.625,00','8.712,50','3.437,50','6.970,00'],['8,00 × 4,00','6.750,00','2.937,50','9.687,50','3.625','7.750,00'],['9,00 × 4,50','8.187,50','3.450,00','11.637,50','3.625','9.310,00'],['10,00 × 5,00','9.112,50','4.437,50','13.550,00','3.875','10.840,00']];
-const FP_OVAL = [['4,50 × 3,00','4.550,00','1.737,50','6.287,50','1.875','5.030,00'],['5,30 × 3,20','4.550,00','1.937,50','6.487,50','2.125','5.190,00'],['6,00 × 3,00','4.625,00','2.000,00','6.625,00','2.125','5.300,00'],['6,00 × 3,20','4.687,50','2.112,50','6.800,00','2.250','5.440,00'],['6,23 × 3,60','4.887,50','2.275,00','7.162,50','2.250','5.730,00'],['7,00 × 3,50','5.250,00','2.400,00','7.650,00','2.437,50','6.120,00'],['7,37 × 3,60','5.437,50','2.525,00','7.962,50','2.437,50','6.370,00'],['8,00 × 4,00','6.075,00','2.750,00','8.825,00','2.750','7.060,00'],['8,40 × 4,00','6.375,00','2.887,50','9.262,50','2.937,50','7.410,00'],['9,16 × 4,60','7.025,00','3.375,00','10.400,00','3.500','8.320,00'],['11,00 × 5,50','8.225,00','4.037,50','12.262,50','4.750','9.810,00']];
+const FP_RECT = [['6,00 × 3,00','5.625,00','2.337,50','7.962,50','2.875'],['7,00 × 3,50','6.087,50','2.625,00','8.712,50','3.437,50'],['8,00 × 4,00','6.750,00','2.937,50','9.687,50','3.625'],['9,00 × 4,50','8.187,50','3.450,00','11.637,50','3.625'],['10,00 × 5,00','9.112,50','4.437,50','13.550,00','3.875']];
+const FP_OVAL = [['4,50 × 3,00','4.550,00','1.737,50','6.287,50','1.875'],['5,30 × 3,20','4.550,00','1.937,50','6.487,50','2.125'],['6,00 × 3,00','4.625,00','2.000,00','6.625,00','2.125'],['6,00 × 3,20','4.687,50','2.112,50','6.800,00','2.250'],['6,23 × 3,60','4.887,50','2.275,00','7.162,50','2.250'],['7,00 × 3,50','5.250,00','2.400,00','7.650,00','2.437,50'],['7,37 × 3,60','5.437,50','2.525,00','7.962,50','2.437,50'],['8,00 × 4,00','6.075,00','2.750,00','8.825,00','2.750'],['8,40 × 4,00','6.375,00','2.887,50','9.262,50','2.937,50'],['9,16 × 4,60','7.025,00','3.375,00','10.400,00','3.500'],['11,00 × 5,50','8.225,00','4.037,50','12.262,50','4.750']];
 const fpTable = rows => `<thead><tr><th>Dimenzije (m)</th><th>Bazen i oprema</th><th>Montaža i materijal</th><th>Ukupno</th><th>Cijena 10. 9. 2026.</th><th>Građevinski radovi*</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="total">${r[3]}</td><td>${r[5] || r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody>`;
 document.getElementById('fpRect').innerHTML = fpTable(FP_RECT);
 document.getElementById('fpOval').innerHTML = fpTable(FP_OVAL) + '<caption style="caption-side:bottom;text-align:left;padding:10px 14px;font-size:.82rem;color:var(--muted)">* informativna cijena građevinskih radova bez kopanja, nije ponuda</caption>';
