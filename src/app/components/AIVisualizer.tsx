@@ -388,7 +388,7 @@ export function AIVisualizer({ onManual, onOpenShop }: { onManual: () => void; o
               </div>
               <div>
                 <p className="font-bold">Montažni FP bazen</p>
-                <p className="text-sm" style={{ color: T.muted }}>Ovalni ili pravokutni, 16 dimenzija od 5.030 €, s izborom folije.</p>
+                <p className="text-sm" style={{ color: T.muted }}>Ovalni ili pravokutni, 16 dimenzija od 6.287,50 €, s izborom folije.</p>
               </div>
             </button>
             <p className="text-xs font-semibold tracking-widest" style={{ color: T.faint }}>ILI GOTOVI MODEL IZ KATALOGA</p>

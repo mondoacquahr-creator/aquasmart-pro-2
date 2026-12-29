@@ -931,7 +931,7 @@ select.gc{appearance:auto;min-height:46px}
     <div class="tbl-wrap cmp"><table>
       <thead><tr><th></th><th>FP <small>čelik + folija 0,8 mm</small></th><th>CORAL <small>GLASSROCK kompozit</small></th><th>COMPACT <small>keramika, 12 slojeva</small></th><th>Po mjeri <small>beton, skimer ili preljev</small></th></tr></thead>
       <tbody>
-        <tr><td>Cijena s PDV-om</td><td><b>od 5.030 €</b></td><td><b>od 10.768 €</b></td><td><b>od 14.979 €</b></td><td><b>po projektu</b></td></tr>
+        <tr><td>Cijena s PDV-om</td><td><b>od 6.287,50 €</b></td><td><b>od 10.768 €</b></td><td><b>od 14.979 €</b></td><td><b>po projektu</b></td></tr>
         <tr><td>Cijena na dan 10. 9. 2026.</td><td>od 5.030 €</td><td>od 10.768 €</td><td>od 14.979 €</td><td>po projektu</td></tr>
         <tr><td>U cijeni</td><td>bazen, oprema, montaža i materijal</td><td>školjka, oprema, dostava</td><td>školjka, oprema, dostava</td><td>prema ponudi</td></tr>
         <tr><td>Osnovna oprema za rad</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
@@ -1170,7 +1170,7 @@ select.gc{appearance:auto;min-height:46px}
     <div class="stack"><p class="crumb"><a href="#pocetna">Početna</a> · Ključ u ruke</p>
       <h1>Ključ u ruke: od iskopa do prvog kupanja.</h1>
       <p class="lead">Jedan ugovor, jedan kontakt i jasan rok. Vi birate bazen, a mi koordiniramo sve radove.</p>
-      <ul class="pricelist" aria-label="Cijena bazena ključ u ruke"><li data-usluga="kljuc-u-ruke-fp" data-jedinica="kom"><span>FP bazen ključ u ruke</span><strong>od 6.530 €<small class="anchor">Cijena na dan 10. 9. 2026.: od 6.530 €</small></strong></li></ul>
+      <ul class="pricelist" aria-label="Cijena bazena ključ u ruke"><li data-usluga="kljuc-u-ruke-fp" data-jedinica="kom"><span>FP bazen ključ u ruke</span><strong>od 8.162,50 €<small class="anchor">Cijena na dan 10. 9. 2026.: od 6.530 €</small></strong></li></ul>
       <p class="small">Uključeno: bazen, oprema, montaža, iskop i ploča. Primjer: FP ovalni 4,50 × 3,00 m. Cijena s PDV-om; točna cijena ovisi o terenu i odabranom bazenu.</p>
       <div class="btns"><a class="btn btn-primary" href="#upit">Zatražite ponudu →</a></div></div>
     <img src="slike/kur-more-keramika.jpg" alt="Završen betonski bazen s keramikom i pogledom na more" loading="lazy">
@@ -1711,19 +1711,19 @@ const GAL = f => `https://mondo-acqua.hr/sites/315/upload/galleries/${f}`;
 const eur = s => s.replace(/,00$/, '');
 
 const TYPES = [
-  {href:'#fp', kicker:'Montažni', title:'FP bazeni', text:'Ovalni i pravokutni, čelična konstrukcija s folijom. Najpovoljniji ulaz u vlastiti bazen.', img:'slike/fp-ovalni-vrt.jpg', from:'5.030 €', note:'s opremom i montažom, s PDV-om'},
+  {href:'#fp', kicker:'Montažni', title:'FP bazeni', text:'Ovalni i pravokutni, čelična konstrukcija s folijom. Najpovoljniji ulaz u vlastiti bazen.', img:'slike/fp-ovalni-vrt.jpg', from:'6.287,50 €', was:'5.030 €', note:'s opremom i montažom, s PDV-om'},
   {href:'#coral', kicker:'Kompozitni', title:'CORAL', text:'Monolitna GLASSROCK školjka s izolacijom i integriranim stepenicama.', img:IMG('gemini-2'), from:'10.768 €', note:'s opremom i dostavom, s PDV-om'},
   {href:'#compact', kicker:'Keramički', title:'COMPACT', text:'Keramička školjka od 12 slojeva, 3D izgled kamena, montaža u jednom danu.', img:IMG('ruby-1'), from:'14.979 €', note:'s opremom i dostavom, s PDV-om'},
   {href:'#po-mjeri', kicker:'Po projektu', title:'Betonski i po mjeri', text:'Skimer ili preljev, cjelovita strojarnica, izvedba ključ u ruke.', img:'slike/betonski-keramika-preljev.jpg', from:'na upit', note:''},
 ];
 // Sidrena (dodatna) cijena – stanje na dan 10. 9. 2026. Pri promjeni cijene NE mijenjati ove iznose.
 const ANCHOR = 'Cijena na dan 10. 9. 2026.';
-const typeCard = t => `<a class="tcard" href="${t.href}"><img src="${t.img}" alt="${t.title}" loading="lazy"><div class="tb"><span class="kicker">${t.kicker}</span><h3>${t.title}</h3><p>${t.text}</p><p class="price">${t.from === 'na upit' ? 'Cijena na upit' : `od ${t.from} <span>${t.note}</span><small class="anchor">${ANCHOR}: od ${t.from}</small>`}</p></div></a>`;
+const typeCard = t => `<a class="tcard" href="${t.href}"><img src="${t.img}" alt="${t.title}" loading="lazy"><div class="tb"><span class="kicker">${t.kicker}</span><h3>${t.title}</h3><p>${t.text}</p><p class="price">${t.from === 'na upit' ? 'Cijena na upit' : `od ${t.from} <span>${t.note}</span><small class="anchor">${ANCHOR}: od ${t.was || t.from}</small>`}</p></div></a>`;
 $set('typeCards', TYPES.map(typeCard).join(''));
 document.querySelectorAll('[data-types]').forEach(el => el.innerHTML = TYPES.map(typeCard).join(''));
 
-const FP_RECT = [['6,00 × 3,00','4.500,00','1.870,00','6.370,00','2.300'],['7,00 × 3,50','4.870,00','2.100,00','6.970,00','2.750'],['8,00 × 4,00','5.400,00','2.350,00','7.750,00','2.900'],['9,00 × 4,50','6.550,00','2.760,00','9.310,00','2.900'],['10,00 × 5,00','7.290,00','3.550,00','10.840,00','3.100']];
-const FP_OVAL = [['4,50 × 3,00','3.640,00','1.390,00','5.030,00','1.500'],['5,30 × 3,20','3.640,00','1.550,00','5.190,00','1.700'],['6,00 × 3,00','3.700,00','1.600,00','5.300,00','1.700'],['6,00 × 3,20','3.750,00','1.690,00','5.440,00','1.800'],['6,23 × 3,60','3.910,00','1.820,00','5.730,00','1.800'],['7,00 × 3,50','4.200,00','1.920,00','6.120,00','1.950'],['7,37 × 3,60','4.350,00','2.020,00','6.370,00','1.950'],['8,00 × 4,00','4.860,00','2.200,00','7.060,00','2.200'],['8,40 × 4,00','5.100,00','2.310,00','7.410,00','2.350'],['9,16 × 4,60','5.620,00','2.700,00','8.320,00','2.800'],['11,00 × 5,50','6.580,00','3.230,00','9.810,00','3.800']];
+const FP_RECT = [['6,00 × 3,00','5.625,00','2.337,50','7.962,50','2.875','6.370,00'],['7,00 × 3,50','6.087,50','2.625,00','8.712,50','3.437,50','6.970,00'],['8,00 × 4,00','6.750,00','2.937,50','9.687,50','3.625','7.750,00'],['9,00 × 4,50','8.187,50','3.450,00','11.637,50','3.625','9.310,00'],['10,00 × 5,00','9.112,50','4.437,50','13.550,00','3.875','10.840,00']];
+const FP_OVAL = [['4,50 × 3,00','4.550,00','1.737,50','6.287,50','1.875','5.030,00'],['5,30 × 3,20','4.550,00','1.937,50','6.487,50','2.125','5.190,00'],['6,00 × 3,00','4.625,00','2.000,00','6.625,00','2.125','5.300,00'],['6,00 × 3,20','4.687,50','2.112,50','6.800,00','2.250','5.440,00'],['6,23 × 3,60','4.887,50','2.275,00','7.162,50','2.250','5.730,00'],['7,00 × 3,50','5.250,00','2.400,00','7.650,00','2.437,50','6.120,00'],['7,37 × 3,60','5.437,50','2.525,00','7.962,50','2.437,50','6.370,00'],['8,00 × 4,00','6.075,00','2.750,00','8.825,00','2.750','7.060,00'],['8,40 × 4,00','6.375,00','2.887,50','9.262,50','2.937,50','7.410,00'],['9,16 × 4,60','7.025,00','3.375,00','10.400,00','3.500','8.320,00'],['11,00 × 5,50','8.225,00','4.037,50','12.262,50','4.750','9.810,00']];
 const fpTable = rows => `<thead><tr><th>Dimenzije (m)</th><th>Bazen i oprema</th><th>Montaža i materijal</th><th>Ukupno</th><th>Cijena 10. 9. 2026.</th><th>Građevinski radovi*</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="total">${r[3]}</td><td>${r[5] || r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody>`;
 document.getElementById('fpRect').innerHTML = fpTable(FP_RECT);
 document.getElementById('fpOval').innerHTML = fpTable(FP_OVAL) + '<caption style="caption-side:bottom;text-align:left;padding:10px 14px;font-size:.82rem;color:var(--muted)">* informativna cijena građevinskih radova bez kopanja, nije ponuda</caption>';
@@ -1793,7 +1793,7 @@ let formN = 0;
 function mountForm(slot){
   const f = document.getElementById('formTpl').content.firstElementChild.cloneNode(true);
   const n = ++formN;
-  const TILE = {'Montažni FP':['slike/fp-ovalni-vrt.jpg','od 5.030 €'],'CORAL kompozitni':[IMG('gemini-2'),'od 10.768 €'],'COMPACT keramički':[IMG('ruby-1'),'od 14.979 €'],'Betonski / po mjeri':['slike/betonski-keramika-preljev.jpg','na upit'],'Swim spa':[IMG('hit-1'),'plivanje i masaža'],'Održavanje bazena':['slike/odr-zelena-poslije.jpg','cijela Hrvatska'],'Još nisam siguran':['','savjetujemo vas']};
+  const TILE = {'Montažni FP':['slike/fp-ovalni-vrt.jpg','od 6.287,50 €'],'CORAL kompozitni':[IMG('gemini-2'),'od 10.768 €'],'COMPACT keramički':[IMG('ruby-1'),'od 14.979 €'],'Betonski / po mjeri':['slike/betonski-keramika-preljev.jpg','na upit'],'Swim spa':[IMG('hit-1'),'plivanje i masaža'],'Održavanje bazena':['slike/odr-zelena-poslije.jpg','cijela Hrvatska'],'Još nisam siguran':['','savjetujemo vas']};
   f.querySelector('[data-tiles]').innerHTML = CHIPS.type.map((v,i) => `<input type="radio" id="f${n}-type-${i}" name="type" value="${v}"><label for="f${n}-type-${i}" style="${TILE[v][0] ? `background-image:url('${TILE[v][0]}')` : 'background-image:var(--grad)'}"><span><b>${v}</b><small>${TILE[v][1]}</small></span></label>`).join('');
   const TITLES_W = ['Što vas zanima?','Dimenzije i filtracija','Budžet i izvedba','Kome se javljamo?'];
   let step = 1;
@@ -1880,13 +1880,13 @@ const DESC = {
   pro:'Mondo Pool Care PRO: radni nalozi, tim i ovlasti, skladište i razduženje te PDF izvještaji klijentima. Od 19 € mjesečno, 30 dana besplatno, bez kartice.',
   pocetna:'Montažni FP, CORAL kompozitni i COMPACT keramički bazeni, betonski bazeni po mjeri, gradnja ključ u ruke i održavanje bazena u cijeloj Hrvatskoj.',
   bazeni:'Usporedite FP, CORAL, COMPACT i betonske bazene: cijene s PDV-om, što je uključeno i od čega se sastoji investicija.',
-  fp:'Montažni FP bazeni, ovalni i pravokutni, s opremom i montažom. Cijene od 5.030 € s PDV-om i okvirni građevinski radovi.',
+  fp:'Montažni FP bazeni, ovalni i pravokutni, s opremom i montažom. Cijene od 6.287,50 € s PDV-om i okvirni građevinski radovi.',
   coral:'CORAL bazeni od GLASSROCK kompozita s integriranim stepenicama i izolacijom. Modeli i cijene od 10.768 € s PDV-om.',
   compact:'COMPACT keramički bazeni s ugrađenim stepenicama, montaža u jednom danu. Modeli i cijene od 14.979 € s PDV-om.',
   'po-mjeri':'Betonski bazeni po mjeri sa skimerom ili preljevom, strojarnicom i izvedbom ključ u ruke.',
   rekonstrukcija:'Rekonstrukcija starih bazena: skidanje obloge, sanacija, nova podloga i folija, zamjena opreme.',
   'swim-spa':'Swim spa bazeni s protustrujom i hidromasažom te akrilne hidromasažne kade.',
-  'kljuc-u-ruke':'Bazen ključ u ruke od 6.530 €: bazen, oprema, montaža, iskop i ploča. Jedan ugovor, jedan kontakt, od iskopa do prvog kupanja.',
+  'kljuc-u-ruke':'Bazen ključ u ruke od 8.162,50 €: bazen, oprema, montaža, iskop i ploča. Jedan ugovor, jedan kontakt, od iskopa do prvog kupanja.',
   odrzavanje:'Održavanje bazena: otvaranje i zimovanje od 90 €, redovno održavanje od 40 € po dolasku, zelena voda od 100 €. Mondo Care paket i besplatna analiza vode.',
   galerija:'Galerija bazena koje je Mondo Acqua izgradila i održava.',
   'o-nama':'Mondo Acqua d.o.o. iz Viškova: bazeni, oprema, tretman vode i održavanje na jednom mjestu.',
@@ -1956,9 +1956,9 @@ window.addEventListener('hashchange', () => { if (SLUG[location.hash.slice(1)] !
 (() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const w = document.querySelector('.mw-ringA'), g = document.querySelector('.mw-ringB'); let t = false; addEventListener('scroll', () => { if (t) return; t = true; requestAnimationFrame(() => { const y = Math.min(scrollY, 3000); w.style.translate = `0 ${y * -0.10}px`; g.style.translate = `0 ${y * -0.04}px`; g.style.rotate = `${y * 0.002}deg`; t = false; }); }, { passive: true }); })();
 
 const INV = [
-  [['Bazen s opremom','5.030 – 15.000 €','FP s montažom ili CORAL/COMPACT školjka s dostavom'],['Građevinski radovi i ugradnja','1.500 – 4.000 €','iskop, ploča, zatrpavanje, montaža školjke'],['Dodatna oprema','1.000 – 3.000 €','rubni kamen, pokrivač, rasvjeta, po izboru']],
-  [['Bazen s opremom','5.300 – 22.500 €','FP s montažom ili CORAL/COMPACT školjka s dostavom'],['Građevinski radovi i ugradnja','2.000 – 5.000 €','iskop, ploča, zatrpavanje, montaža školjke'],['Dodatna oprema','2.000 – 4.500 €','rubni kamen, pokrivač, grijanje, po izboru']],
-  [['Bazen s opremom','7.000 – 24.500 €','FP s montažom ili CORAL/COMPACT školjka s dostavom'],['Građevinski radovi i ugradnja','2.500 – 6.000 €','iskop, ploča, zatrpavanje, montaža školjke'],['Dodatna oprema','3.000 – 7.000 €','rubni kamen, pokrivač, grijanje, protustruja']],
+  [['Bazen s opremom','6.287,50 – 15.000 €','FP s montažom ili CORAL/COMPACT školjka s dostavom'],['Građevinski radovi i ugradnja','1.875 – 4.000 €','iskop, ploča, zatrpavanje, montaža školjke'],['Dodatna oprema','1.000 – 3.000 €','rubni kamen, pokrivač, rasvjeta, po izboru']],
+  [['Bazen s opremom','6.625 – 22.500 €','FP s montažom ili CORAL/COMPACT školjka s dostavom'],['Građevinski radovi i ugradnja','2.000 – 5.000 €','iskop, ploča, zatrpavanje, montaža školjke'],['Dodatna oprema','2.000 – 4.500 €','rubni kamen, pokrivač, grijanje, po izboru']],
+  [['Bazen s opremom','8.825 – 24.500 €','FP s montažom ili CORAL/COMPACT školjka s dostavom'],['Građevinski radovi i ugradnja','2.500 – 6.000 €','iskop, ploča, zatrpavanje, montaža školjke'],['Dodatna oprema','3.000 – 7.000 €','rubni kamen, pokrivač, grijanje, protustruja']],
 ];
 const invShow = k => { $set('invRows', INV[k].map(([t,v,d]) => `<div><b>${t}</b><strong>${v}</strong><small>${d}</small></div>`).join('')); document.querySelectorAll('[data-inv]').forEach(b => b.classList.toggle('on', +b.dataset.inv === k)); };
 document.querySelectorAll('[data-inv]').forEach(b => b.addEventListener('click', () => invShow(+b.dataset.inv)));
