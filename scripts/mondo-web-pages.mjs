@@ -11,6 +11,14 @@ const objLiteral = (html, name) => {
   return new Function(`return ${m[1]}`)();
 };
 
+// Stranice CORAL modela: isti blok koji ih u pregledniku slaže, ovdje ih ispisuje u HTML.
+const coralModels = (html) => {
+  const line = (name) => { const m = html.match(new RegExp(`^const ${name} = .*;$`, 'm')); if (!m) throw new Error(`mondo-web-pages: nema "const ${name}" u index.html`); return m[0]; };
+  const block = html.match(/\/\* coral-modeli:start[\s\S]*?coral-modeli:end \*\//);
+  if (!block) throw new Error('mondo-web-pages: nema bloka coral-modeli u index.html');
+  return new Function(`${['IMG', 'eur', 'CORAL'].map(line).join('\n')}\n${line('ANCHOR')}\n${block[0]}\nreturn CORAL_META.map((c) => ({ ...c, section: coralPage(c.m, true) }));`)();
+};
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const swap = (html, re, value, what) => {
@@ -24,6 +32,8 @@ export function mondoWebPages(indexHtml) {
   const DESC = objLiteral(indexHtml, 'DESC');
   const UPIT_DESC = 'Pošaljite upit za bazen ili održavanje: vrsta bazena, dimenzije i mjesto. Javljamo se s konkretnim sljedećim korakom.';
   const out = [];
+  const SECTION = {};
+  for (const c of coralModels(indexHtml)) { SLUG[c.key] = c.slug; TITLES[c.key] = c.title; DESC[c.key] = c.desc; SECTION[c.key] = c.section; }
   for (const [key, slug] of Object.entries(SLUG)) {
     if (key === 'pocetna') continue; // početna je sam index.html
     const isUpit = key === 'upit';
@@ -38,7 +48,8 @@ export function mondoWebPages(indexHtml) {
     h = swap(h, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`, 'canonical');
     h = swap(h, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">\n<meta property="og:url" content="${url}">`, 'og:title');
     h = swap(h, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`, 'og:description');
-    h = swap(h, `class="page" id="p-${pageId}"`, `class="page active" id="p-${pageId}"`, `dio stranice p-${pageId}`);
+    if (SECTION[key]) h = swap(h, '<!-- ============ CORAL ============ -->', () => SECTION[key].replace(/href="#([\w-]+)"/g, (a, k) => (SLUG[k] !== undefined ? `href="/${SLUG[k]}"` : a)) + '\n\n<!-- ============ CORAL ============ -->', 'mjesto za CORAL model');
+    else h = swap(h, `class="page" id="p-${pageId}"`, `class="page active" id="p-${pageId}"`, `dio stranice p-${pageId}`);
     out.push({ fileName: `mondo-web/stranice/${key}.html`, source: h });
   }
   return out;

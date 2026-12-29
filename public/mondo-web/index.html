@@ -315,6 +315,20 @@ td.total{font-weight:700;color:var(--navy)}
 .anchor{display:block;font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
 .model .mp a{font:700 .82rem var(--display);color:var(--aqua-ink);text-decoration:none}
 
+.model .mimg{display:block}.model h3 a{color:inherit;text-decoration:none}.model h3 a:hover{text-decoration:underline}
+/* Stranica pojedinog CORAL modela */
+.cm-top{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.cm-top>*{min-width:0}
+.gallery.cm-gal{grid-template-columns:1fr 1fr}
+.cm-gal figure:first-child,.cm-gal figure:nth-child(2):last-child{grid-column:1/-1}
+.cm-gal img{aspect-ratio:3/2;display:block}
+.cm-price{font:800 clamp(1.5rem,2.6vw,2rem) var(--display);color:var(--navy);margin:0}
+.cm-price span{display:block;font:500 .88rem var(--body);color:var(--muted);margin-top:4px}
+.cm-spec{min-width:0}.cm-spec th,.cm-spec td{white-space:normal;vertical-align:top}
+.cm-spec th{text-align:left;font-weight:500;color:var(--muted);width:46%}.cm-spec td{text-align:left;font-weight:600;color:var(--navy)}
+.cm-spec tr:last-child th{border-bottom:0}
+@media (max-width:880px){.cm-top{grid-template-columns:1fr}}
+
 /* Page hero (podstranice) */
 .phero{background:var(--bg-soft);padding-block:clamp(36px,5vw,64px)}
 .phero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
@@ -1730,8 +1744,46 @@ document.getElementById('fpOval').innerHTML = fpTable(FP_OVAL) + '<caption style
 
 const CORAL = [['gemini','Gemini','8,20 × 3,50 × 1,50','17.100,00','Pravokutni'],['orion','Orion','7,50 × 3,50 × 1,50','15.526,88','Ovalni'],['hit','Hit','6,18 × 3,14 × 1,40','13.582,50','Pravokutni'],['pegasus-s','Pegasus S','6,10 × 3,10 × 1,40','13.582,50','Pravokutni'],['perseus','Perseus','6,00 × 3,20 × 1,40','13.638,75','Pravokutni'],['icarus','Icarus','6,00 × 3,00 × 1,40','12.954,38','Ovalni'],['phoenix','Phoenix','6,00 × 3,00 × 1,20','12.991,88','Pravokutni'],['smart','Smart','4,60 × 3,00 × 1,20','11.670,00','Pravokutni'],['olympus','Olympus','4,50 × 3,00 × 1,20','10.768,13','Ovalni']];
 const COMPACT = [['ruby','Ruby','8,20 × 3,54 × 1,50','24.075,55'],['onyx','Onyx','8,13 × 3,63 × 1,50','24.320,63'],['topaz','Topaz','7,49 × 3,53 × 1,40','21.545,63'],['diamond','Diamond','7,20 × 3,42 × 1,40','22.143,75'],['amethyst','Amethyst','6,18 × 3,14 × 1,40','18.223,13'],['agate','Agate','6,10 × 3,10 × 1,40','18.223,13'],['emerald','Emerald','6,00 × 3,20 × 1,40','18.307,50'],['sapphire','Sapphire','6,00 × 3,00 × 1,20','17.313,75'],['opal','Opal','4,60 × 3,00 × 1,20','14.979,38']];
-const modelCard = (m, kind) => `<article class="model"><img src="${IMG(m[0]+'-0')}" alt="${kind} bazen ${m[1]}" loading="lazy"><div class="mb"><h3>${m[1]}</h3><p class="dims">${m[2]} m${m[4] ? ' · ' + m[4].toLowerCase() : ''}</p><div class="mp"><strong>${eur(m[3])} €<small class="anchor">${ANCHOR}: ${eur(m[5] || m[3])} €</small></strong><a href="#upit" data-model="${kind} ${m[1]} ${m[2]}">Upit za model →</a></div></div></article>`;
-document.getElementById('coralModels').innerHTML = CORAL.map(m => modelCard(m,'CORAL')).join('');
+const modelCard = (m, kind, href) => `<article class="model">${href ? `<a class="mimg" href="${href}" tabindex="-1" aria-hidden="true">` : ''}<img src="${IMG(m[0]+'-0')}" alt="${kind} bazen ${m[1]}" loading="lazy">${href ? '</a>' : ''}<div class="mb"><h3>${href ? `<a href="${href}">${m[1]}</a>` : m[1]}</h3><p class="dims">${m[2]} m${m[4] ? ' · ' + m[4].toLowerCase() : ''}</p><div class="mp"><strong>${eur(m[3])} €<small class="anchor">${ANCHOR}: ${eur(m[5] || m[3])} €</small></strong><a href="#upit" data-model="${kind} ${m[1]} ${m[2]}">Upit za model →</a>${href ? `<a href="${href}">Slike i tehnički podaci →</a>` : ''}</div></div></article>`;
+document.getElementById('coralModels').innerHTML = CORAL.map(m => modelCard(m,'CORAL','#coral-'+m[0])).join('');
+/* coral-modeli:start – stranice modela; scripts/mondo-web-pages.mjs isti blok izvršava pri objavi */
+// slike: broj slika u katalogu (mondo-<model>-0.jpg, -1.jpg …); red: drugačiji redoslijed prikaza. Ostalo: tehnički podaci proizvođača.
+const CORAL_INFO = {
+  gemini:{slike:3, volumen:'36 m³', povrsina:'31 m²', masa:'500 kg', filter:'11 m³/h', opis:'Najveći CORAL model, za obitelji koje žele i prostor za plivanje.'},
+  orion:{slike:3, volumen:'33 m³', povrsina:'27 m²', masa:'467 kg', filter:'8–9 m³/h', oblik:'Ovalni, zaobljene bočne stranice', opis:'Zaobljene bočne stranice i široke stepenice, dubina 1,50 m.'},
+  hit:{slike:3, volumen:'27 m³', povrsina:'19 m²', masa:'490 kg', filter:'7 m³/h', opis:'Pravokutna školjka srednje veličine, dubina 1,40 m.'},
+  'pegasus-s':{slike:3, volumen:'23 m³', povrsina:'17 m²', masa:'380 kg', filter:'7 m³/h', opis:'Pravokutni obiteljski bazen, dubina 1,40 m.'},
+  perseus:{slike:3, volumen:'23 m³', povrsina:'17 m²', masa:'360 kg', filter:'7 m³/h', opis:'Pravokutni bazen sa stepenicama u dva kuta, dubina 1,40 m.'},
+  icarus:{slike:3, volumen:'20 m³', povrsina:'15 m²', masa:'345 kg', filter:'7 m³/h', opis:'Ovalna školjka duga 6 metara, dubina 1,40 m.'},
+  phoenix:{slike:3, red:[1,2,0], volumen:'19 m³', povrsina:'18 m²', masa:'360 kg', filter:'7 m³/h', opis:'Stepenice sa strane ostavljaju više mjesta za plivanje, dubina 1,20 m.'},
+  smart:{slike:2, volumen:'16 m³', povrsina:'13 m²', masa:'160 kg', filter:'7 m³/h', opis:'Pravokutni bazen za manje dvorište. Manje vode brže se zagrije.'},
+  olympus:{slike:3, volumen:'15 m³', povrsina:'11 m²', masa:'145 kg', filter:'7 m³/h', opis:'Najmanji i najpovoljniji CORAL model. Manje vode brže se zagrije.'},
+};
+const coralPage = (m, active) => {
+  const [id, ime, dim, cijena, oblik, sidrena] = m, x = CORAL_INFO[id], [d, s, h] = dim.split(' × ');
+  const spec = [['Oblik', x.oblik || oblik], ['Duljina × širina', `${d} × ${s} m`], ['Dubina', `${h} m`], ['Volumen vode', x.volumen], ['Vodena površina', x.povrsina], ['Masa školjke', x.masa],
+    ['Materijal', 'GLASSROCK kompozit: stakloplastika s vinilesterskom smolom'], ['Završni sloj', 'Zaštitni sloj s 3D efektom, boja po izboru'], ['Toplinska izolacija', 'Tvrda PUR pjena'],
+    ['Pješčani filter', x.filter], ['Ugradnja', 'Obavezno ukopana, na pripremljenu podlogu'], ['Jamstvo na školjku', '10 godina']];
+  return `<section class="page${active ? ' active' : ''}" id="p-coral-${id}">
+  <div class="band"><div class="wrap cm-top">
+    <div class="gallery cm-gal">${(x.red || Array.from({ length: x.slike }, (_, i) => i)).map((n, i) => `<figure><img src="${IMG(id + '-' + n)}" alt="CORAL bazen ${ime}, slika ${i + 1}"${i ? ' loading="lazy"' : ''}></figure>`).join('')}</div>
+    <div class="stack"><p class="crumb" style="margin:0"><a href="#bazeni">Bazeni</a> · <a href="#coral">CORAL kompozitni</a> · ${ime}</p>
+      <h1>CORAL ${ime}</h1>
+      <p class="lead">${dim} m. ${x.opis}</p>
+      <p class="cm-price">${eur(cijena)} €<span>s opremom i dostavom, s PDV-om</span><small class="anchor">${ANCHOR}: ${eur(sidrena || cijena)} €</small></p>
+      <div class="btns"><a class="btn btn-primary" href="#upit" data-model="CORAL ${ime} ${dim}">Upit za ovaj model →</a><a class="btn btn-ghost" href="#coral">Svi CORAL modeli</a></div></div>
+  </div></div>
+  <div class="band soft"><div class="wrap cols2">
+    <div><h2 style="margin-bottom:20px">Tehnički podaci</h2><div class="tbl-wrap"><table class="cm-spec"><tbody>${spec.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div></div>
+    <div><h2 style="margin-bottom:20px">U cijeni</h2><ul class="checks">${[`Monolitna školjka ${ime} s integriranim stepenicama`, 'Dostava na vaš objekt', 'Pješčani filter s biovitrum Ag+ filtratom', 'SPECK cirkulacijska pumpa', 'Skimer i mlaznice', 'Reflektor s transformatorom', 'Klorinator'].map(t => `<li><span>${t}</span></li>`).join('')}</ul>
+      <p class="note" style="margin-top:22px">Iskop, podloga, ugradnja i završno uređenje nisu u cijeni. Računamo ih prema terenu.</p></div>
+  </div></div>
+</section>`;
+};
+const CORAL_META = CORAL.map(m => ({ key: 'coral-' + m[0], slug: 'bazeni/coral/' + m[0], title: `CORAL ${m[1]} ${m[2].split(' × ').slice(0, 2).join(' × ')} m`,
+  desc: `Kompozitni bazen CORAL ${m[1]}, ${m[2]} m, ${CORAL_INFO[m[0]].volumen} vode. Slike, tehnički podaci i cijena ${eur(m[3])} € s opremom, dostavom i PDV-om.`, m }));
+/* coral-modeli:end */
+CORAL_META.forEach(c => { if (!document.getElementById('p-' + c.key)) document.getElementById('p-coral').insertAdjacentHTML('afterend', coralPage(c.m)); });
 document.getElementById('compactModels').innerHTML = COMPACT.map(m => modelCard(m,'COMPACT')).join('');
 
 const MAINT = [['Redovno održavanje','tjedno ili po dogovoru: čišćenje, usisavanje, kontrola i doziranje kemije'],['Otvaranje sezone','priprema bazena i opreme za kupanje'],['Zatvaranje sezone i zimovanje','zaštita bazena i opreme preko zime'],['Servis opreme','filter i punjenje, pumpa, elektroliza, dozirne stanice'],['Zelena ili mutna voda','vraćamo bistru vodu i otklanjamo uzrok']];
@@ -1873,6 +1925,7 @@ const TITLES = {'provjera-gradnje':'Provjerite podatke o gradnji bazena',privatn
 let pendingModel = '';
 document.addEventListener('click', e => { const a = e.target.closest('[data-model]'); if (a) pendingModel = a.dataset.model; });
 const SLUG = {pocetna:'',pro:'pro',bazeni:'bazeni',fp:'bazeni/fp',coral:'bazeni/coral',compact:'bazeni/compact','po-mjeri':'bazeni/betonski','swim-spa':'bazeni/swim-spa',rekonstrukcija:'bazeni/rekonstrukcija','provjera-gradnje':'bazeni/provjera-gradnje','kljuc-u-ruke':'kljuc-u-ruke',odrzavanje:'odrzavanje',galerija:'galerija','o-nama':'o-nama',kontakt:'kontakt',privatnost:'privatnost',upit:'upit'};
+CORAL_META.forEach(c => { PAGES.push(c.key); TITLES[c.key] = c.title; SLUG[c.key] = c.slug; });
 const BYPATH = Object.fromEntries(Object.entries(SLUG).map(([k,v]) => [v,k]));
 const BASE = window.MW_BASE || '/';
 const DESC = {
@@ -1893,6 +1946,7 @@ const DESC = {
   kontakt:'Pošaljite upit za bazen ili održavanje: +385 95 208 7321, info@mondo-acqua.hr.',
   privatnost:'Pravila privatnosti i kolačića stranice Mondo Acqua.'
 };
+CORAL_META.forEach(c => { DESC[c.key] = c.desc; });
 const pageFromUrl = () => {
   const legacy = location.hash.replace('#','');
   if (legacy && (SLUG[legacy] !== undefined)) { history.replaceState(null, '', BASE + SLUG[legacy]); return legacy; }
@@ -1919,7 +1973,7 @@ function route(){
   if (!notFound && !PAGES.includes(h)) h = 'pocetna';
   if (notFound) h = '404';
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'p-' + h));
-  document.querySelectorAll('nav.main [data-nav]').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === h || (a.dataset.nav === 'bazeni' && ['fp','coral','compact','po-mjeri','swim-spa','rekonstrukcija','provjera-gradnje'].includes(h))));
+  document.querySelectorAll('nav.main [data-nav]').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === h || (a.dataset.nav === 'bazeni' && ['fp','coral','compact','po-mjeri','swim-spa','rekonstrukcija','provjera-gradnje'].includes(h.replace(/^coral-.*/, 'coral')))));
   document.querySelectorAll('nav.main [aria-current]').forEach(a => a.setAttribute('aria-current','page'));
   document.body.classList.toggle('pc', h === 'odrzavanje' || h === 'pro');
   document.title = notFound ? 'Stranica nije pronađena – Mondo Acqua'
