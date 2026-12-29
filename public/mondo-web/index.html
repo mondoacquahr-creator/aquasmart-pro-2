@@ -328,6 +328,9 @@ td.total{font-weight:700;color:var(--navy)}
 .cm-spec th{text-align:left;font-weight:500;color:var(--muted);width:46%}.cm-spec td{text-align:left;font-weight:600;color:var(--navy)}
 .cm-spec tr:last-child th{border-bottom:0}
 @media (max-width:880px){.cm-top{grid-template-columns:1fr}}
+.gallery.cm-prep{gap:28px 18px}.cm-prep img{border-radius:14px;display:block}
+.cm-prep h3{font-size:1.08rem;margin:14px 0 6px}.cm-prep p{margin:0;font-size:.94rem}
+@media (max-width:560px){.gallery.cm-prep{grid-template-columns:1fr}}
 
 /* Page hero (podstranice) */
 .phero{background:var(--bg-soft);padding-block:clamp(36px,5vw,64px)}
@@ -1759,6 +1762,16 @@ const CORAL_INFO = {
   smart:{slike:2, volumen:'16 m³', povrsina:'13 m²', masa:'160 kg', filter:'7 m³/h', opis:'Pravokutni bazen za manje dvorište. Manje vode brže se zagrije.'},
   olympus:{slike:3, volumen:'15 m³', povrsina:'11 m²', masa:'145 kg', filter:'7 m³/h', opis:'Najmanji i najpovoljniji CORAL model. Manje vode brže se zagrije.'},
 };
+// Priprema terena: isti koraci za sve modele, fotografije s naših gradilišta.
+const CORAL_PRIPREMA = [
+  ['slike/r/340.jpg', 'Iskop', 'Mjere iskopa određujemo prema modelu, uz radni prostor oko školjke.'],
+  ['slike/r/257.jpg', 'Betonska ploča', 'Ravna armirana ploča na sloju šljunka. Nosi školjku i vodu.'],
+  ['slike/r/160.jpg', 'Podloga i izolacija', 'Izolacijske ploče polažemo na ravnu i očišćenu podlogu.'],
+  ['slike/r/341.jpg', 'Dostava i dizalica', 'Školjka stiže u jednom komadu i spušta se dizalicom.'],
+  ['slike/r/62.jpg', 'Školjka i priključci', 'Postavljamo je u ravninu te spajamo skimer, mlaznice i rasvjetu.'],
+  ['slike/r/rubesi-zatrpavanje.jpg', 'Zatrpavanje i punjenje', 'Prostor oko školjke puni se u slojevima, istodobno s punjenjem vodom.'],
+];
+const CORAL_PROVJERA = [['Pristup', 'dovoljno širok put za kamion i školjku, mjesto za dizalicu, bez električnih vodova i grana iznad'], ['Tlo', 'čvrsto i nosivo, ne svježe nasuto'], ['Voda u tlu', 'ako ima podzemne ili oborinske vode, prvo treba riješiti drenažu'], ['Priključci', 'struja, voda i odvod do mjesta za strojarnicu']];
 const coralPage = (m, active) => {
   const [id, ime, dim, cijena, oblik, sidrena] = m, x = CORAL_INFO[id], [d, s, h] = dim.split(' × ');
   const spec = [['Oblik', x.oblik || oblik], ['Duljina × širina', `${d} × ${s} m`], ['Dubina', `${h} m`], ['Volumen vode', x.volumen], ['Vodena površina', x.povrsina], ['Masa školjke', x.masa],
@@ -1777,6 +1790,15 @@ const coralPage = (m, active) => {
     <div><h2 style="margin-bottom:20px">Tehnički podaci</h2><div class="tbl-wrap"><table class="cm-spec"><tbody>${spec.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div></div>
     <div><h2 style="margin-bottom:20px">U cijeni</h2><ul class="checks">${[`Monolitna školjka ${ime} s integriranim stepenicama`, 'Dostava na vaš objekt', 'Pješčani filter s biovitrum Ag+ filtratom', 'SPECK cirkulacijska pumpa', 'Skimer i mlaznice', 'Reflektor s transformatorom', 'Klorinator'].map(t => `<li><span>${t}</span></li>`).join('')}</ul>
       <p class="note" style="margin-top:22px">Iskop, podloga, ugradnja i završno uređenje nisu u cijeni. Računamo ih prema terenu.</p></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2 style="margin-bottom:12px">Priprema terena i ugradnja</h2>
+    <p class="lead" style="margin:0 0 28px;max-width:720px">Kad su iskop i ploča gotovi, školjka ${ime} (${d} × ${s} m, ${x.masa}) ugrađuje se u jednom danu.</p>
+    <div class="gallery cm-prep">${CORAL_PRIPREMA.map(([u, t, o], i) => `<div><img src="${u}" alt="${t}" loading="lazy"><h3>${i + 1}. ${t}</h3><p>${o}</p></div>`).join('')}</div>
+    <div class="cols2" style="margin-top:48px">
+      <div><h3 style="margin-bottom:16px">Provjerite prije dostave</h3><ul class="checks">${CORAL_PROVJERA.map(([a, b]) => `<li><span><b>${a}:</b> ${b}</span></li>`).join('')}</ul></div>
+      <div class="stack"><h3 style="margin:0">Pripremu možemo preuzeti mi</h3><p style="margin:0">Od iskopa i ploče do prvog kupanja, uz jedan ugovor i jedan kontakt.</p><div class="btns"><a class="btn btn-ghost" href="#kljuc-u-ruke">Ključ u ruke</a></div></div>
+    </div>
   </div></div>
 </section>`;
 };
