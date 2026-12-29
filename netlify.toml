@@ -536,6 +536,11 @@
   status = 200
   force = true
 [[redirects]]
+  from = "https://www.mondo-acqua.hr/dokumenti/*"
+  to = "/mondo-web/dokumenti/:splat"
+  status = 200
+  force = true
+[[redirects]]
   from = "https://www.mondo-acqua.hr/logo.png"
   to = "/mondo-web/logo.png"
   status = 200
